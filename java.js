@@ -683,7 +683,7 @@ const PROJECTS = [
     },
     credits: [
       {
-        name: { en: "Production: clumsy hands | Creative Direction: Onon Li, Yujie Xu | Art Direction: Yujie Xu | Animation: Onon Li, Yujie Xu", zh: "制作：毳手 clumsy hands | 创意指导：Yujie Xu | 美术指导：yujie | 动画：Onon, yujie" },
+        name: { en: "Production: clumsy hands | Creative Direction: Onon Li, Yujie Xu | Art Direction: Yujie Xu | Animation: Onon Li, Yujie Xu", zh: "制作：毳手 clumsy hands | 创意指导：Onon | 美术指导：yujie | 动画：Onon, yujie" },
       }
     ],
     media: [
