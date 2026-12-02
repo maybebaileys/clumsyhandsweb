@@ -425,6 +425,8 @@ function openProject(project) {
   } else {
     modal.setAttribute("open", "");
   }
+  const cursorDot = document.querySelector(".cursor-dot");
+  if (cursorDot) modal.appendChild(cursorDot);
 }
 
 function closeProject() {
@@ -436,6 +438,8 @@ function closeProject() {
   } else {
     modal.removeAttribute("open");
   }
+  const cursorDot = document.querySelector(".cursor-dot");
+  if (cursorDot) document.body.appendChild(cursorDot);
 }
 
 function renderProjects() {
