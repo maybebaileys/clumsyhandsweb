@@ -327,14 +327,14 @@ body[data-page] {
 .card-title {
   font-size: 0.78rem;
   font-weight: 400;
-  line-height: 1;
+  line-height: 1.1;
   letter-spacing: 0.01em;
 }
 
 .card-sub {
   font-size: 0.7rem;
   color: var(--muted);
-  line-height: 0.8;
+  line-height: 1;
 }
 
 /* Editorial Overlay Project Window (Reference Style) */
@@ -618,8 +618,16 @@ body[data-page] {
 }
 
 .about-media {
-  width: 100%;
+  width: calc(100% + 24px);
+  margin: 0 -12px;
   overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .about-media {
+    width: calc(100% + 40px);
+    margin: 0 -20px;
+  }
 }
 
 .about-media img {
@@ -676,7 +684,7 @@ body[data-page] {
   opacity: 1;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 960px) and (orientation: landscape) {
   .container.about-layout {
     padding: 0;
   }
@@ -692,6 +700,8 @@ body[data-page] {
     position: sticky;
     top: 0;
     height: 100dvh;
+    width: 100%;
+    margin: 0;
   }
 
   .about-media img {
