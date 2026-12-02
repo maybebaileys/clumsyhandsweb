@@ -39,6 +39,40 @@ body {
   touch-action: manipulation;
 }
 
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgb(172, 28, 160);
+  mix-blend-mode: difference;
+  pointer-events: none;
+  transform: translate3d(-20px, -20px, 0);
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html,
+  body,
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  iframe {
+    cursor: none !important;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cursor-dot {
+    display: none;
+  }
+}
+
 /* Minimal Top Bar */
 .site-header {
   position: fixed;

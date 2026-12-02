@@ -1117,6 +1117,45 @@ function initTrailerCover() {
   }
 }
 
+function initGreenCursor() {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+  const dot = document.createElement("div");
+  dot.className = "cursor-dot";
+  dot.setAttribute("aria-hidden", "true");
+  document.body.appendChild(dot);
+
+  const radius = 7;
+  let targetX = -20;
+  let targetY = -20;
+  let x = targetX;
+  let y = targetY;
+
+  window.addEventListener("mousemove", (event) => {
+    targetX = Math.max(radius, Math.min(event.clientX, window.innerWidth - radius));
+    targetY = Math.max(radius, Math.min(event.clientY, window.innerHeight - radius));
+  }, { passive: true });
+
+  function followCursor() {
+    x += (targetX - x) * 0.16;
+    y += (targetY - y) * 0.16;
+    dot.style.transform = `translate3d(${x - radius}px, ${y - radius}px, 0)`;
+    window.requestAnimationFrame(followCursor);
+  }
+
+  window.requestAnimationFrame(followCursor);
+
+  document.documentElement.addEventListener("mouseleave", () => {
+    dot.style.opacity = "0";
+  });
+
+  document.documentElement.addEventListener("mouseenter", () => {
+    dot.style.opacity = "1";
+  });
+}
+
+initGreenCursor();
+
 initTrailerCover();
 
 initBriefReveal();
