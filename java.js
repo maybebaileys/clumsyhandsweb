@@ -12,7 +12,7 @@ const TRANSLATIONS = {
     nav_home: "home",
     nav_work: "work",
     nav_about: "info",
-    trailer_kicker: "full service animation studio - here's our latest reel",
+    trailer_kicker: "a lil animated caterpillar 🐛 here's our latest reel",
     trailer_enter: "enter →",
     projects_title: "selected work",
     modal_client_label: "client",
@@ -46,7 +46,7 @@ const TRANSLATIONS = {
     form_submit: "send brief",
     status_sending: "sending •*•.¸•*¨*•",
     status_sent: "brief received! we will get back to you as soon as possible ：）",
-    status_error: "could not send automatically. please email hello@clumsyhands.party",
+    status_error: "could not send automatically. please email info@clumsyhands.party",
     status_mailto_opening: "opening your email app..."
   },
   zh: {
@@ -54,7 +54,7 @@ const TRANSLATIONS = {
     nav_home: "首页",
     nav_work: "作品",
     nav_about: "关于我们",
-    trailer_kicker: "全流程动画工作室 - 近期动画合集",
+    trailer_kicker: "一只动感毛毛虫 🐛 近期作品合集",
     trailer_enter: "更多作品 →",
     projects_title: "精选作品",
     modal_client_label: "客户",
@@ -88,7 +88,7 @@ const TRANSLATIONS = {
     form_submit: "提交需求",
     status_sending: "正在发送 •*•.¸•*¨*•",
     status_sent: "已收到您的项目需求，我们会尽快回复：）",
-    status_error: "自动发送失败，请直接发送邮件至 hello@clumsyhands.party",
+    status_error: "自动发送失败，请直接发送邮件至 info@clumsyhands.party",
     status_mailto_opening: "正在打开您的邮件应用..."
   }
 };
@@ -491,7 +491,7 @@ if (briefForm && briefStatus) {
         `Source: ${SITE_URL}\nName/Studio: ${data.name}\nEmail: ${data.email}\nDeliverable: ${data.deliverable}\nBudget: ${data.budget}\nTimeline: ${data.timeline}\n\nNotes:\n${data.notes}`
       );
       briefStatus.textContent = t("status_mailto_opening");
-      window.location.href = `mailto:hello@clumsyhands.party?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:info@clumsyhands.party?subject=${subject}&body=${body}`;
       return;
     }
 

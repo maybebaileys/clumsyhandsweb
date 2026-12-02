@@ -184,7 +184,24 @@ body {
   }
 }
 
+body[data-page] {
+  animation: page-fade-in 450ms ease-out;
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  body[data-page] {
+    animation: none;
+  }
+
   .trailer-stage {
     animation: none;
     opacity: 1;
@@ -273,6 +290,7 @@ body {
   background: transparent;
   padding: 0;
   text-align: left;
+  font-family: inherit;
   cursor: pointer;
   color: inherit;
   display: flex;
@@ -331,9 +349,14 @@ body {
   border-radius: 0;
   background: var(--surface);
   color: var(--ink);
+  font-family: inherit;
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
   overflow-y: auto;
-  animation: sheet-in 180ms var(--ease);
+  animation: sheet-in 280ms ease-out;
+}
+
+.project-modal button {
+  font-family: inherit;
 }
 
 @media (min-width: 768px) {
@@ -344,16 +367,26 @@ body {
 
 .project-modal::backdrop {
   background: rgba(0, 0, 0, 0.55);
+  animation: backdrop-in 280ms ease-out;
 }
 
 @keyframes sheet-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px) scale(0.99);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
@@ -613,6 +646,16 @@ body {
   margin: 0 auto;
 }
 
+.about-profile {
+  display: block;
+  width: clamp(120px, 28vw, 168px);
+  aspect-ratio: 1;
+  height: auto;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 .about-below-fold {
   display: flex;
   flex-direction: column;
@@ -827,6 +870,11 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .project-modal,
+  .project-modal::backdrop {
+    animation: none;
   }
 
   .brief-col.brief-reveal,
