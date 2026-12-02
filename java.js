@@ -47,8 +47,7 @@ const TRANSLATIONS = {
     status_sending: "sending •*•.¸•*¨*•",
     status_sent: "brief received! we will get back to you as soon as possible ：）",
     status_error: "could not send automatically. please email clumsyhands@hotmail.com",
-    status_mailto_prefix: "ready to send:",
-    status_mailto_link: "open brief in email client"
+    status_mailto_opening: "opening your email app..."
   },
   zh: {
     toggle_label: "EN",
@@ -90,8 +89,7 @@ const TRANSLATIONS = {
     status_sending: "正在发送 •*•.¸•*¨*•",
     status_sent: "已收到您的项目需求，我们会尽快回复：）",
     status_error: "自动发送失败，请直接发送邮件至 clumsyhands@hotmail.com",
-    status_mailto_prefix: "准备就绪：",
-    status_mailto_link: "在邮件客户端中打开并发送"
+    status_mailto_opening: "正在打开您的邮件应用..."
   }
 };
 
@@ -486,11 +484,14 @@ if (briefForm && briefStatus) {
     const ENDPOINT_URL = "";
 
     if (!ENDPOINT_URL) {
+      if (!briefForm.reportValidity()) return;
+
       const subject = encodeURIComponent(`Project Brief (${SITE_URL}) — ${data.name} (${data.deliverable})`);
       const body = encodeURIComponent(
         `Source: ${SITE_URL}\nName/Studio: ${data.name}\nEmail: ${data.email}\nDeliverable: ${data.deliverable}\nBudget: ${data.budget}\nTimeline: ${data.timeline}\n\nNotes:\n${data.notes}`
       );
-      briefStatus.innerHTML = `${t("status_mailto_prefix")} <a href="mailto:clumsyhands@hotmail.com?subject=${subject}&body=${body}">${t("status_mailto_link")}</a>.`;
+      briefStatus.textContent = t("status_mailto_opening");
+      window.location.href = `mailto:clumsyhands@hotmail.com?subject=${subject}&body=${body}`;
       return;
     }
 
