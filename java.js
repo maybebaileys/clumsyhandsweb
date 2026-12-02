@@ -46,7 +46,7 @@ const TRANSLATIONS = {
     form_submit: "send brief",
     status_sending: "sending •*•.¸•*¨*•",
     status_sent: "brief received! we will get back to you as soon as possible ：）",
-    status_error: "could not send automatically. please email clumsyhands@hotmail.com",
+    status_error: "could not send automatically. please email hello@clumsyhands.party",
     status_mailto_opening: "opening your email app..."
   },
   zh: {
@@ -88,7 +88,7 @@ const TRANSLATIONS = {
     form_submit: "提交需求",
     status_sending: "正在发送 •*•.¸•*¨*•",
     status_sent: "已收到您的项目需求，我们会尽快回复：）",
-    status_error: "自动发送失败，请直接发送邮件至 clumsyhands@hotmail.com",
+    status_error: "自动发送失败，请直接发送邮件至 hello@clumsyhands.party",
     status_mailto_opening: "正在打开您的邮件应用..."
   }
 };
@@ -491,7 +491,7 @@ if (briefForm && briefStatus) {
         `Source: ${SITE_URL}\nName/Studio: ${data.name}\nEmail: ${data.email}\nDeliverable: ${data.deliverable}\nBudget: ${data.budget}\nTimeline: ${data.timeline}\n\nNotes:\n${data.notes}`
       );
       briefStatus.textContent = t("status_mailto_opening");
-      window.location.href = `mailto:clumsyhands@hotmail.com?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:hello@clumsyhands.party?subject=${subject}&body=${body}`;
       return;
     }
 
