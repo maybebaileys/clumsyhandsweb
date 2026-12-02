@@ -95,6 +95,7 @@ const TRANSLATIONS = {
 
 let currentLang = localStorage.getItem("chs_lang") === "zh" ? "zh" : "en";
 let activeProject = null;
+let hasRenderedProjects = false;
 
 const langToggleBtn = document.getElementById("lang-toggle");
 const projectGrid = document.getElementById("project-grid");
@@ -440,11 +441,14 @@ function closeProject() {
 function renderProjects() {
   if (!projectGrid) return;
   projectGrid.innerHTML = "";
+  const shouldReveal = !hasRenderedProjects;
 
   PROJECTS.forEach((project) => {
     const card = document.createElement("button");
     card.type = "button";
-    card.className = "project-card";
+    card.className = shouldReveal
+      ? "project-card project-card--reveal"
+      : "project-card";
 
     const subtitle =
       typeof project.cardSub === "object" && project.cardSub !== null
@@ -461,6 +465,43 @@ function renderProjects() {
     card.addEventListener("click", () => openProject(project));
     projectGrid.appendChild(card);
   });
+
+  if (shouldReveal) {
+    revealProjectCards(projectGrid.querySelectorAll(".project-card--reveal"));
+    hasRenderedProjects = true;
+  }
+}
+
+function revealProjectCards(cards) {
+  const reduceMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    cards.forEach((card) => card.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries, observer) => {
+      entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) =>
+          a.target.compareDocumentPosition(b.target) &
+          Node.DOCUMENT_POSITION_FOLLOWING
+            ? -1
+            : 1
+        )
+        .forEach((entry, index) => {
+          entry.target.style.setProperty("--reveal-delay", `${index * 100}ms`);
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+    },
+    { threshold: 0.1 }
+  );
+
+  cards.forEach((card) => observer.observe(card));
 }
 
 if (modal) {
