@@ -1,0 +1,1081 @@
+/* ==========================================================================
+   PART 1: STAY UNTOUCHED
+   Core page/language/motion/modal/form engine — rarely needs changes.
+   ========================================================================== */
+
+const ROOT = document.body.dataset.root || "";
+const SITE_URL = "https://clumsyhands.party";
+
+const TRANSLATIONS = {
+  en: {
+    toggle_label: "中",
+    nav_home: "home",
+    nav_work: "work",
+    nav_about: "info",
+    trailer_kicker: "full service animation studio - here's our latest reel",
+    trailer_enter: "enter →",
+    projects_title: "selected work",
+    modal_client_label: "client",
+    modal_credits_label: "credits",
+    about_title: "all about clumsy hands...•o0Ö ",
+    about_bio:
+      "🐛毳手 clumsy hands is a lil animated caterpillar created by a gang of animation enthusiasts in China. We are trying to use animation as an original medium to reach further artistic possibilities. We make animation, illustration, moving images, and visual design, specialising in hand making process. ",
+    meta_disc_label: "clients",
+    meta_disc_val: "GIADA, TENCENT, SHANGXIA, SHORT SENTENCE, OSUGA",
+    meta_social_label: "follow",
+    meta_inquiries_label: "say hello",
+    meta_location_label: "location",
+    meta_location_val: "worldwide fully remote production",
+    scroll_or_text: "or...•*¨*•",
+    brief_title: "Feel free to share your project here •*•.¸•*¨*• ",
+    form_name_label: "name / brand",
+    form_name_ph: "clumsy hands",
+    form_email_label: "email",
+    form_type_label: "type of project",
+    opt_commercial: "animation commercial",
+    opt_brand: "brand / logo animation",
+    opt_illustration: "illustration",
+    opt_design: "poster & key visual design",
+    opt_mv: "music video",
+    opt_cd: "art & creative direction",
+    form_budget_label: "estimated budget",
+    form_time_label: "target delivery",
+    form_time_ph: "e.g. late q2 / 6 weeks",
+    form_notes_label: "brief & references",
+    form_notes_ph: "please share your project details, runtime, aspect ratios, deliverables or visual references...",
+    form_submit: "send brief",
+    status_sending: "sending •*•.¸•*¨*•",
+    status_sent: "brief received! we will get back to you as soon as possible ：）",
+    status_error: "could not send automatically. please email clumsyhands@hotmail.com",
+    status_mailto_prefix: "ready to send:",
+    status_mailto_link: "open brief in email client"
+  },
+  zh: {
+    toggle_label: "EN",
+    nav_home: "首页",
+    nav_work: "作品",
+    nav_about: "关于我们",
+    trailer_kicker: "全流程动画工作室 - 近期动画合集",
+    trailer_enter: "更多作品 →",
+    projects_title: "精选作品",
+    modal_client_label: "客户",
+    modal_credits_label: "制作名单",
+    about_title: "关于毳手的一切...•o0Ö ",
+    about_bio:
+      "🐛毳手 clumsy hands 是一个由多位动画影展与广告节奖入围作者组成的独立创意工作室。我们通过动画为原点，不拘泥于作品形式和内容，致力于提供更多的创作可能性。我们提供包括但不限于以下视觉服务：逐帧二维动画、动态图形设计、插画设计、美术指导、创意指导、动画广告片、动画MV等等不同媒介的创意视觉全案设计。",
+    meta_disc_label: "合作品牌",
+    meta_disc_val: "GIADA, 腾讯, 上下, 短句, 大人糖",
+    meta_social_label: "关注我们",
+    meta_inquiries_label: "打个招呼",
+    meta_location_label: "工作模式",
+    meta_location_val: "全球远程协作",
+    scroll_or_text: "或...•*¨*•",
+    brief_title: "在这里与我们分享您的项目需求 •*•.¸•*¨*• ",
+    form_name_label: "姓名 / 品牌",
+    form_name_ph: "毳手",
+    form_email_label: "电子邮箱",
+    form_type_label: "项目类型",
+    opt_commercial: "动画广告",
+    opt_brand: "品牌视频/LOGO演绎",
+    opt_illustration: "插画",
+    opt_design: "海报 & 主视觉设计",
+    opt_mv: "音乐视频",
+    opt_cd: "美术 & 创意指导",
+    form_budget_label: "预计预算",
+    form_time_label: "期望交付时间",
+    form_time_ph: "例如：今年第二季度末 / 6周",
+    form_notes_label: "项目简述与参考",
+    form_notes_ph: "请简述创意方向、时长、画幅比例和大小、最终交付文件清单或视觉参考链接……",
+    form_submit: "提交需求",
+    status_sending: "正在发送 •*•.¸•*¨*•",
+    status_sent: "已收到您的项目需求，我们会尽快回复：）",
+    status_error: "自动发送失败，请直接发送邮件至 clumsyhands@hotmail.com",
+    status_mailto_prefix: "准备就绪：",
+    status_mailto_link: "在邮件客户端中打开并发送"
+  }
+};
+
+let currentLang = localStorage.getItem("chs_lang") === "zh" ? "zh" : "en";
+let activeProject = null;
+
+const langToggleBtn = document.getElementById("lang-toggle");
+const projectGrid = document.getElementById("project-grid");
+const modal = document.getElementById("project-modal");
+
+function t(key) {
+  return TRANSLATIONS[currentLang][key] || TRANSLATIONS.en[key] || "";
+}
+
+function getLocalizedText(value, lang = currentLang) {
+  if (!value) return "";
+  if (typeof value === "string") return value;
+  return value[lang] || value.en || value.zh || "";
+}
+
+function isSafeUrl(url) {
+  if (!url || typeof url !== "string") return false;
+  const trimmed = url.trim();
+  return /^https?:\/\//i.test(trimmed) || trimmed.startsWith("/");
+}
+
+/* Info page: reveal the project brief when it enters the viewport */
+function initBriefReveal() {
+  const briefCol = document.querySelector(".brief-col");
+  if (!briefCol) return;
+
+  // Respect users who prefer reduced motion
+  const reduceMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (reduceMotion) {
+  briefCol.classList.add("brief-reveal", "is-visible");
+  return;
+}
+  // Activate the hidden starting state
+  briefCol.classList.add("brief-reveal");
+
+  // Fallback for browsers without IntersectionObserver
+  if (!("IntersectionObserver" in window)) {
+    briefCol.classList.add("is-visible");
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        briefCol.classList.add("is-visible");
+
+        // Reveal only once
+        observer.unobserve(briefCol);
+      });
+    },
+    {
+      root: null,
+      rootMargin: "0px 0px -8% 0px",
+      threshold: 0.08
+    }
+  );
+
+  observer.observe(briefCol);
+}
+
+function applyLanguage() {
+  document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
+
+  if (langToggleBtn) {
+    langToggleBtn.textContent = t("toggle_label");
+  }
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    el.textContent = t(el.dataset.i18n);
+  });
+
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    el.placeholder = t(el.dataset.i18nPlaceholder);
+  });
+
+  if (projectGrid) {
+    renderProjects();
+  }
+
+  if (activeProject && modal && modal.open) {
+    updateModalHeader(activeProject);
+  }
+}
+
+if (langToggleBtn) {
+  langToggleBtn.addEventListener("click", () => {
+    currentLang = currentLang === "en" ? "zh" : "en";
+    localStorage.setItem("chs_lang", currentLang);
+    applyLanguage();
+  });
+}
+
+function buildMinimalYouTubeUrl(videoId, autoplay = true) {
+  const params = new URLSearchParams({
+    rel: "0",
+    iv_load_policy: "3",
+    playsinline: "1"
+  });
+  if (autoplay) params.set("autoplay", "1");
+  return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?${params.toString()}`;
+}
+
+function extractVimeoId(input = "") {
+  const match = String(input).match(/vimeo\.com\/(?:video\/)?(\d+)/i);
+  if (match) return match[1];
+  const digits = String(input).trim();
+  return /^\d+$/.test(digits) ? digits : "";
+}
+
+function buildVimeoEmbedUrl(videoIdOrUrl, autoplay = true) {
+  const id = extractVimeoId(videoIdOrUrl);
+  const params = new URLSearchParams({
+    dnt: "1",
+    playsinline: "1"
+  });
+  if (autoplay) {
+    params.set("autoplay", "1");
+    params.set("muted", "1");
+  }
+  return `https://player.vimeo.com/video/${encodeURIComponent(id)}?${params.toString()}`;
+}
+
+function mountVideoPlayer(container, entry, title) {
+  const type = (entry.videoType || "").toLowerCase();
+
+  if (type === "mp4" && entry.videoSrc) {
+    container.innerHTML = `
+      <video controls autoplay playsinline preload="metadata">
+        <source src="${entry.videoSrc}" type="video/mp4" />
+      </video>
+    `;
+  } else if (type === "vimeo") {
+    const src = buildVimeoEmbedUrl(entry.videoId || entry.videoUrl || entry.videoSrc, true);
+    container.innerHTML = `
+      <iframe
+        src="${src}"
+        title="${title}"
+        allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
+    `;
+  } else {
+    container.innerHTML = `
+      <iframe
+        src="${buildMinimalYouTubeUrl(entry.videoId, true)}"
+        title="${title}"
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+        allowfullscreen
+      ></iframe>
+    `;
+  }
+}
+
+function createMediaElement(entry, title) {
+  const box = document.createElement("div");
+  box.className = "media-item";
+
+  if (entry.kind === "image") {
+    box.innerHTML = `<img src="${entry.src}" alt="${title}" loading="lazy" />`;
+    return box;
+  }
+
+  box.classList.add("is-video");
+
+  if (entry.poster) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "video-poster-btn";
+    btn.setAttribute("aria-label", `Play ${title}`);
+    btn.innerHTML = `
+      <img src="${entry.poster}" alt="${title}" loading="lazy" />
+      <span class="play-glyph" aria-hidden="true">▶</span>
+    `;
+    btn.addEventListener("click", () => mountVideoPlayer(box, entry, title));
+    box.appendChild(btn);
+  } else {
+    mountVideoPlayer(box, entry, title);
+  }
+
+  return box;
+}
+
+function renderClientBlock(project) {
+  const clientBlock = document.getElementById("modal-client-block");
+  const clientContainer = document.getElementById("modal-client");
+  if (!clientBlock || !clientContainer) return;
+
+  const clientData = project.clientDetail || project.client;
+  const clientName =
+    typeof clientData === "object" && clientData !== null && "name" in clientData
+      ? getLocalizedText(clientData.name)
+      : getLocalizedText(clientData);
+  const clientUrl =
+    typeof clientData === "object" && clientData !== null && "url" in clientData
+      ? clientData.url
+      : project.clientUrl || "";
+
+  clientContainer.innerHTML = "";
+
+  if (!clientName) {
+    clientBlock.hidden = true;
+    return;
+  }
+
+  clientBlock.hidden = false;
+
+  if (isSafeUrl(clientUrl)) {
+    const link = document.createElement("a");
+    link.href = clientUrl.trim();
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "sheet-client-link";
+    link.textContent = clientName;
+    clientContainer.appendChild(link);
+  } else {
+    const span = document.createElement("span");
+    span.className = "sheet-client-text";
+    span.textContent = clientName;
+    clientContainer.appendChild(span);
+  }
+}
+
+function renderCreditsBlock(project) {
+  const creditsBlock = document.getElementById("modal-credits-block");
+  const creditsList = document.getElementById("modal-credits");
+  if (!creditsBlock || !creditsList) return;
+
+  const credits = Array.isArray(project.credits) ? project.credits : [];
+  creditsList.innerHTML = "";
+
+  if (!credits.length) {
+    creditsBlock.hidden = true;
+    return;
+  }
+
+  creditsBlock.hidden = false;
+
+  credits.forEach((credit) => {
+    const li = document.createElement("li");
+    li.className = "sheet-credit-item";
+
+    const roleText = getLocalizedText(credit.role);
+    const nameText = getLocalizedText(credit.name);
+    const lineText = !roleText && !nameText ? getLocalizedText(credit.line || credit) : "";
+
+    if (lineText) {
+      li.textContent = lineText;
+      creditsList.appendChild(li);
+      return;
+    }
+
+    if (roleText) {
+      const roleSpan = document.createElement("span");
+      roleSpan.className = "sheet-credit-role";
+      roleSpan.textContent = roleText;
+      li.appendChild(roleSpan);
+    }
+
+    if (nameText) {
+      if (isSafeUrl(credit.url)) {
+        const a = document.createElement("a");
+        a.href = credit.url.trim();
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.className = "sheet-credit-link";
+        a.textContent = nameText;
+        li.appendChild(a);
+      } else {
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "sheet-credit-name";
+        nameSpan.textContent = nameText;
+        li.appendChild(nameSpan);
+      }
+    }
+
+    creditsList.appendChild(li);
+  });
+}
+
+function updateModalHeader(project) {
+  document.getElementById("modal-title").textContent = getLocalizedText(project.title);
+  document.getElementById("modal-description").textContent = getLocalizedText(project.description);
+  renderClientBlock(project);
+  renderCreditsBlock(project);
+}
+
+function openProject(project) {
+  if (!modal) return;
+  activeProject = project;
+  const gallery = document.getElementById("modal-gallery");
+  const title = getLocalizedText(project.title);
+
+  updateModalHeader(project);
+  gallery.innerHTML = "";
+
+  const blocks = project.media || [];
+  let i = 0;
+
+  while (i < blocks.length) {
+    const current = blocks[i];
+    const next = blocks[i + 1];
+
+    if (current.layout === "pair" && next && next.layout === "pair") {
+      const row = document.createElement("div");
+      row.className = "media-row is-two-col";
+      row.appendChild(createMediaElement(current, title));
+      row.appendChild(createMediaElement(next, title));
+      gallery.appendChild(row);
+      i += 2;
+    } else {
+      const row = document.createElement("div");
+      row.className = "media-row";
+      row.appendChild(createMediaElement(current, title));
+      gallery.appendChild(row);
+      i += 1;
+    }
+  }
+
+  if (typeof modal.showModal === "function") {
+    modal.showModal();
+  } else {
+    modal.setAttribute("open", "");
+  }
+}
+
+function closeProject() {
+  if (!modal) return;
+  activeProject = null;
+  document.getElementById("modal-gallery").innerHTML = "";
+  if (typeof modal.close === "function" && modal.open) {
+    modal.close();
+  } else {
+    modal.removeAttribute("open");
+  }
+}
+
+function renderProjects() {
+  if (!projectGrid) return;
+  projectGrid.innerHTML = "";
+
+  PROJECTS.forEach((project) => {
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "project-card";
+
+    const subtitle =
+      typeof project.cardSub === "object" && project.cardSub !== null
+        ? getLocalizedText(project.cardSub)
+        : getLocalizedText(project.client);
+
+    card.innerHTML = `
+      <div class="thumb-frame ${project.ratioClass}">
+        <img src="${project.thumb}" alt="${getLocalizedText(project.title)}" loading="lazy" />
+      </div>
+      <span class="card-title">${getLocalizedText(project.title)}</span>
+      <span class="card-sub">${subtitle}</span>
+    `;
+    card.addEventListener("click", () => openProject(project));
+    projectGrid.appendChild(card);
+  });
+}
+
+if (modal) {
+  document.getElementById("close-modal").addEventListener("click", closeProject);
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) closeProject();
+  });
+  modal.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeProject();
+  });
+}
+
+const briefForm = document.getElementById("brief-form");
+const briefStatus = document.getElementById("brief-status");
+
+if (briefForm && briefStatus) {
+  briefForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(briefForm).entries());
+    const ENDPOINT_URL = "";
+
+    if (!ENDPOINT_URL) {
+      const subject = encodeURIComponent(`Project Brief (${SITE_URL}) — ${data.name} (${data.deliverable})`);
+      const body = encodeURIComponent(
+        `Source: ${SITE_URL}\nName/Studio: ${data.name}\nEmail: ${data.email}\nDeliverable: ${data.deliverable}\nBudget: ${data.budget}\nTimeline: ${data.timeline}\n\nNotes:\n${data.notes}`
+      );
+      briefStatus.innerHTML = `${t("status_mailto_prefix")} <a href="mailto:clumsyhands@hotmail.com?subject=${subject}&body=${body}">${t("status_mailto_link")}</a>.`;
+      return;
+    }
+
+    briefStatus.textContent = t("status_sending");
+    try {
+      const res = await fetch(ENDPOINT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error("Request failed");
+      briefStatus.textContent = t("status_sent");
+      briefForm.reset();
+    } catch {
+      briefStatus.textContent = t("status_error");
+    }
+  });
+}
+
+
+/* ==========================================================================
+   PART 2: UPDATE WHEN ADDING / EDITING PROJECTS
+   Each project has a grid thumbnail (`ratioClass`, `thumb`) and a `media` stack
+   shown inside the project window.
+
+   In each project:
+   - `client`: { name: { en, zh }, url: "https://..." } (or plain string/bilingual object)
+   - `credits`: array of `{ role: { en, zh }, name: { en, zh }, url?: "https://..." }`
+   ========================================================================== */
+
+const PROJECTS = [
+  {
+    id: "giada-cny-2026",
+    title: { en: "GIADA CNY 2026", zh: "GIADA 2026 马年动画" },
+    client: {
+      name: { en: "GIADA", zh: "GIADA" },
+      url: "https://www.giada.com/"
+    },
+    cardSub: { en: "Campaign, Direction, Art Direction, 2D animation", zh: "动画导演，美术指导，二维动画" },
+    year: "2026",
+    ratioClass: "ratio-16-9",
+    thumb: `${ROOT}assets/giadahorsethumb.gif`,
+    description: {
+      en: "For GIADA's CNY 2026 collection: A frame-by-frame 2D animation for the Year of the Horse, where the scroll unfolds and the spirited horse travels between Eastern landscapes and Western mystery garden, celebrating a new season of freedom and abundance.",
+      zh: "为意大利静奢品牌GIADA制作的马年新春二维动画。画卷舒展，灵马游历于东方山水与西方秘境之间，致意自由丰盈的新春时节。"
+    },
+    credits: [
+      {
+        name: { en: "Creative: GIADA team | Direction & Production: clumsy hands | Art Direction: Onon Li | Animation & Illustration: Onon Li, Yujie Xu | Music & SFX: maybebaileys ", zh: "创意：GIADA团队 | 导演与制作：毳手clumsy hands | 艺术指导：Onon | 动画与插画：Onon, yujie | 音乐与音效：maybebaileys " },
+      }
+    ],
+    media: [
+      {
+        layout: "single",
+        kind: "video",
+        videoType: "vimeo",
+        videoId: "1163653792",
+        poster: `${ROOT}assets/giadahorse04.jpg`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/giadahorsestoryboard.jpg`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/giadahorsebts.gif`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/giada_horseredpacket.jpg`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/giadahorse01.jpg`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/giadahorse02.jpg`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/giadahorse03.jpg`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/giada_horse_bg.jpg`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/giada_horsedesign.jpg`
+      }
+    ]
+  },
+  {
+    id: "giada-flower on the rock",
+    title: { en: "GIADA Flower on the Rock Season 8", zh: "GIADA 岩中花述第八季" },
+    client: {
+      name: { en: "GIADA", zh: "GIADA" },
+      url: "https://www.giada.com/"
+    },
+    cardSub: { en: "Key Visual Design, Art Direction, Creative Direction, Photography", zh: "主视觉设计，美术指导，创意指导，摄影" },
+    year: "2025",
+    ratioClass: "ratio-3-4",
+    thumb: `${ROOT}assets/flowerontherockthumb.png`,
+    description: {
+      en: "For GIADA's podcast 'Flower on the Rock Season8': We explore the experimental and surprising possibilities of lumen printings, using the flow of natural light to create an unpredictable development process with light, time, and flowers. This brings a natural visual expression of feminine power.",
+      zh: "为意大利静奢品牌GIADA出品的播客《岩中花述》创作的第八季主视觉设计，在自然光的流动中展开一次实验与惊喜的探索。让光、时间与花共同完成不可预设的显影，为女性力量带来一种自然生长的视觉表达。"
+    },
+    credits: [
+      {
+        name: { en: "Production: clumsy hands | Art Direction & Lumen Printing: Onon Li | Creative Direction & Post-Production: Yujie Xu", zh: "制作：毳手 clumsy hands | 美术指导与流明摄影：Onono | 创意指导与后期制作：yujie" },
+      }
+    ],
+    media: [
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/flowerontherockS8SP1.png`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/flowerontherockS8SP2.jpg`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/flowerontherockS8SP4.png`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/flowerontherockS8SP5.png`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/flowerontherockS8SP9.png`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/flowerontherockS8SP3.png`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/flowerontherockS8SP6.png`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/flowerontherockS8SP7.png`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/flowerontherockS8SP8.png`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/flowerontherockS8SP10.jpg`
+      }
+    ]
+  },
+  {
+    id: "short-sentence01",
+    title: { en: "Short Sentence CNY 2023", zh: "短句 2023 兔年动画" },
+    client: {
+      name: { en: "Short Sentence", zh: "短句" },
+      url: "https://shortsentence.com"
+    },
+    cardSub: { en: "Campaign, Direction, Art Direction, Creative Direction, 2d animation", zh: "动画导演，美术指导，创意指导，二维动画" },
+    year: "2022",
+    ratioClass: "ratio-16-9",
+    thumb: `${ROOT}assets/shortsentencegif2.gif`,
+    description: {
+      en: "For Short Sentence 2023 CNY collection: A sweet story about the secret of Mr.Bunny",
+      zh: "为短句2023兔年系列制作的逐帧二维动画：讲述关于兔子先生的小秘密的温暖故事。"
+    },
+    credits: [
+      {
+        name: { en: "Production: clumsy hands | Creative Direction: Onon Li, Yujie Xu | Art Direction: Yujie Xu | Animation: Onon Li, Yujie Xu", zh: "制作：毳手 clumsy hands | 创意指导：Yujie Xu | 美术指导：yujie | 动画：Onon, yujie" },
+      }
+    ],
+    media: [
+      {
+        layout: "single",
+        kind: "video",
+        videoType: "vimeo",
+        videoId: "954597526",
+        poster: `${ROOT}assets/shortsentencerabbit2.jpg`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/shortsentencegif1.gif`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/shortsentencepic1.jpg`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/shortsentenceselct1 (1).jpg`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/shortsentenceselct1 (2).jpg`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/shortsentencerabbit1.jpg`
+      },
+        {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/ssrabbitpacket1.png`
+      },      
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/ssrabbitpacket2.png`
+      }
+    ]
+  },
+  {
+    id: "OSUGA25",
+    title: { en: "OSUGA Hangzhou Lab", zh: "大人糖杭州Lab品牌视频" },
+    client: {
+      name: { en: "OSUGA", zh: "大人糖" },
+    },
+    cardSub: { en: "Direction, Art Direction, Product Animation, 2D animation", zh: "动画导演，美术指导，创意指导，产品动画，二维动画" },
+    year: "2025",
+    ratioClass: "ratio-4-3",
+    thumb: `${ROOT}assets/osuga06.gif`,
+    description: {
+      en: "For the opening of the Hangzhou Lab store of a feminine care brand, OSUGA: we created an animation for the exterior display. We wove a journey of exploration—from the inside out—into a composition of blurred lines and color blocks; the world snaps into focus the very moment it is touched.",
+      zh: "为女性用品品牌杭州Lab店开幕制作的外屏动画，我们将由内向外的探索之旅，揉进模糊的线条与色块之间，世界在触碰的那一瞬间变得清晰。"
+    },
+    credits: [
+      {
+        name: { en: "Production & Creative Direction: clumsy hands | Art Direction: Yujie Xu | Animation: Onon Li, Yujie Xu | Music & SFX: maybebaileys", zh: "制作与创意：毳手 clumsy hands | 美术指导：yujie | 动画：Onon, yujie | 音乐与音效：maybebaileys" },
+      }
+    ],
+    media: [
+      {
+        layout: "single",
+        kind: "video",
+        videoType: "vimeo",
+        videoId: "1238826504",
+        poster: `${ROOT}assets/osuga03.jpg`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/osuga01.jpg`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/osuga02.jpg`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/osuga04.jpg`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/osugabts.gif`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/osuga05.jpg`
+      }
+    ]
+  },
+  {
+    id: "TENCENT-02",
+    title: { en: "Tencent Tech for Good - Wildlife Friends Program", zh: "腾讯技术公益‘野朋友计划’" },
+    client: {
+      name: { en: "Tencent Tech for Good", zh: "腾讯技术公益" },
+      url: "https://techforgood.qq.com/"
+    },
+    cardSub: { en: "Brand Identity, Direction, Art Direction, Motion Graphics", zh: "品牌形象，动画导演，美术指导，MG动画" },
+    year: "2025",
+    ratioClass: "ratio-16-9",
+    thumb: `${ROOT}assets/tencentwlf01.gif`,
+    description: {
+      en: "Animated explainer video for Tencent Tech for Good's 'Wildlife Friends Program', uses accessible motion graphics to visualize complex field monitoring data, making the scientific methods behind wildlife conservation easier for the public to understand.",
+      zh: "为腾讯技术公益扶持项目‘野朋友计划’制作的宣传片，用简单易懂的图形运动可视化枯燥的市局检测，让公众更容易理解野生动物保护的科学方法。。"
+    },
+    credits: [
+      {
+        name: { en: "Production: ZAN! | Direction: clumsy hands | Copywriter: Gou Ge(ZAN!) | Art Direction: Yujie Xu, Onon Li(clumsy hands) | Animation: Yujie Xu, Onon Li, TT Tang(clumsy hands) | Editing & SFX: Zicong(ZAN!)", zh: "制作：赞制作 | 导演：毳手 clumsy hands | 文案策划：狗哥(赞制作) | 美术指导：yujie、onon(毳手 clumsy hands) | 动画：yujie、onon、TT(毳手 clumsy hands) | 剪辑与音效：梓聪(赞制作)" },
+      }
+    ],
+    media: [
+      {
+        layout: "single",
+        kind: "video",
+        videoType: "vimeo",
+        videoId: "1238819313",
+        poster: `${ROOT}assets/tencentwlf02.jpg`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/tencentwlf03.gif`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/tencentwlf04.gif`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/tencentwlf05.jpg`
+      }
+    ]
+  },
+  {
+    id: "Tencent-01",
+    title: { en: "Tencent Tech for Good", zh: "腾讯技术公益品牌视频" },
+    client: {
+      name: { en: "Tencent Tech for Good", zh: "腾讯技术公益" },
+      url: "https://techforgood.qq.com/"
+    },
+    cardSub: { en: "Brand Indentity, Art Direction, Motion Graphics", zh: "品牌形象，美术指导，MG动画" },
+    year: "2024",
+    ratioClass: "ratio-16-9",
+    thumb: `${ROOT}assets/tencenttfg01.gif`,
+    description: {
+      en: "A brand animation for Tencent Tech for Good, using playful collage animation to break the conventional framework of 'technical' explainers. The visual symbolism conveys the platform's positioning, exploration areas, and target audience in a more intuitive and relaxed manner.",
+      zh: "为腾讯技术公益创作的品牌动画，全片使用了趣味拼贴动画的方式来打破常规‘技术’类禅师动画的框架，图形符号化的视觉也更直观和轻松的向观众传达腾讯技术公益的平台定位、探索领域和服务对象是什么。"
+    },
+    credits: [
+      {
+        name: { en: "Production: ZAN! | Direction: Zijun Chen(ZAN!) | Copywriter: Gou Ge(ZAN!) | Art Direction: Yujie Xu, Caibei Cai(clumsy hands) | Animation: clumsy hands | Editing & SFX: Zicong(ZAN!) | Sound Mix: Bowei Huang(ZAN!)", zh: "制作：赞制作 | 导演：陈子君(赞制作) | 文案策划：狗哥(赞制作) | 美术指导：yujie、caibei(毳手 clumsy hands) | 动画：毳手 clumsy hands | 剪辑与音效：梓聪(赞制作) | 混音：黄柏玮（赞制作）" },
+      }
+    ],
+    media: [
+      {
+        layout: "single",
+        kind: "video",
+        videoType: "vimeo",
+        videoId: "1238816235",
+        poster: `${ROOT}assets/tencenttfg02.jpg`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/tencenttfg03.jpg`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/tencenttfg04.jpg`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/tencenttfg05.jpg`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/tencenttfg06.jpg`
+      }
+    ]
+  },
+  {
+    id: "shortsentence-ss25",
+    title: { en: "Short Sentence SS25", zh: "短句 2025春夏系列" },
+    client: {
+      name: { en: "Short Sentence", zh: "短句" },
+      url: "https://shortsentence.com"
+    },
+    cardSub: { en: "Campaign, Art Direction, Creative Direction, 2D animation", zh: "美术指导，创意指导，二维动画" },
+    year: "2025",
+    ratioClass: "ratio-9-16",
+    thumb: `${ROOT}assets/shortsentencess25thumb.gif`,
+    description: {
+      en: "Three vertical animations for Short Sentence's SS25 collection. Inspired by the series theme 'Playful', we aimed to create a warm and fun knitted world, showcasing the brand's unique temperament and creative philosophy.",
+      zh: "为品牌短句2025春夏系列制作的三条竖屏动画。以系列主题Playful为创意灵感，我们希望可以打造一个温馨而有趣的针织世界，呈现出品牌的独特气质与创意理念。"
+    },
+    credits: [
+      {
+        name: { en: "Production: clumsy hands | Creative Direction: Onon Li, Yujie Xu, Caibei Cai | Animation:Onon Li, Yujie Xu, Caibei Cai, Jie Shen | Music & SFX: maybebaileys", zh: "制作：毳手 clumsy hands | 创意指导：onon, yujie, caibei | 动画：onon, yujie, caibei, jie shen | 音乐与音效：maybebaileys" },
+      }
+    ],
+    media: [
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/shortsentencess25.gif`
+      },
+       {
+        layout: "single",
+        kind: "video",
+        videoType: "vimeo",
+        videoId: "1238810595",
+        poster: `${ROOT}assets/ss25119201080 copy.jpg`
+      },
+      {
+        layout: "single",
+        kind: "video",
+        videoType: "vimeo",
+        videoId: "1238810825",
+        poster: `${ROOT}assets/ss2521920X080 copy.jpg`
+      },
+      {
+        layout: "single",
+        kind: "video",
+        videoType: "vimeo",
+        videoId: "1238810904",
+        poster: `${ROOT}assets/ss2531080_1920 copy.jpg`
+      }
+    ]
+  },
+  {
+    id: "shangxia",
+    title: { en: "SHANGXIA 2024 CNY", zh: "上下龙年动画" },
+    client: {
+      name: { en: "SHANGXIA", zh: "上下" },
+      url: "https://www.shangxia.com/"
+    },
+    cardSub: { en: "2D animation", zh: "二维动画" },
+    year: "2024",
+    ratioClass: "ratio-16-9",
+    thumb: `${ROOT}assets/shangxiathumb.gif`,
+    description: {
+      en: "Animation for SHANGXIA's 2024 CNY collection, following the Peach Blossom Dragon createdby artist Zinan Lam, traveling back and forth between the reality and dreamscape filled with the aroma of tea, receiving gifts from the New Year.",
+      zh: "为品牌上下创作的龙年新春动画，跟随艺术家林子楠笔下的桃花龙，一同在茶香四溢的现实与梦境中来回穿梭，收获来自新年的礼物。"
+    },
+    credits: [
+      {
+        name: { en: "Production: clumsy hands | Creative Direction: Onon Li, Yujie Xu | Illustration: Zinan Lam | Animation: clumsy hands | Music & SFX: maybebaileys", zh: "制作：毳手 clumsy hands | 创意指导：Onon, yujie | 插画：林子楠 | 动画：毳手 clumsy hands | 音乐与音效：maybebaileys" },
+      }
+    ],
+    media: [
+      {
+        layout: "single",
+        kind: "video",
+        videoType: "vimeo",
+        videoId: "1238803044",
+        poster: `${ROOT}assets/shangxia_01.jpg`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/shangxia_00.jpg`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/shangxia_03.jpg`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/shangxia_02.jpg`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/shangxia_04.png`
+      }
+    ]
+  },
+  {
+    id: "blackdogpub",
+    title: { en: "Black Dog Pub Identity", zh: "黑狗酒馆品牌视频" },
+    client: {
+      name: { en: "Black Dog Pub", zh: "黑狗酒馆" },
+      url: "https://www.blackdogpub.us/"
+    },
+    cardSub: { en: "2D animation", zh: "二维动画" },
+    year: "2023",
+    ratioClass: "ratio-9-16",
+    thumb: `${ROOT}assets/blackdog1.gif`,
+    description: {
+      en: "We created a brand animation for the Black Dog Pub—a local tavern in Fort Wayne, Indiana, with a 20-year history. The animation weaves together the pub’s distinctive, traditional Scottish-style decor, its signature ‘Black dog’ mascot, and its featured food and drink offerings, all coming together to capture the wonderful atmosphere found within the establishment.",
+      zh: "为美国印第安纳州韦恩堡的拥有20年历史的本地酒馆Black Dog Pub制作的品牌动画，我们将品牌独特的传统苏格兰风格装潢、品牌IP黑狗以及主打餐饮搭配在一起，组合成了一个集合品牌动画，来呈现店内的美妙氛围。"
+    },
+    credits: [
+      {
+        name: { en: "Production: clumsy hands | Music: Charlie Bloom", zh: "制作：毳手 clumsy hands | 音乐：Charlie Bloom" },
+      }
+    ],
+    media: [
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/blackdog2.jpg`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/blackdog3.jpg`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/blackdog4.jpg`
+      }
+    ]
+  }
+];
+
+
+/* ==========================================================================
+   PART 3: STARTUP
+   ========================================================================== */
+function fitCoverIframe() {
+  const wrapper = document.querySelector(".trailer-stage .trailer-media--iframe");
+  if (!wrapper) return;
+
+  const iframe = wrapper.querySelector("iframe");
+  if (!iframe) return;
+
+  const stageWidth = wrapper.clientWidth;
+  const stageHeight = wrapper.clientHeight;
+  if (!stageWidth || !stageHeight) return;
+
+  const videoRatio = Number(wrapper.dataset.videoRatio) || 16 / 9;
+  const stageRatio = stageWidth / stageHeight;
+
+  let targetWidth;
+  let targetHeight;
+
+  if (stageRatio > videoRatio) {
+    targetWidth = stageWidth;
+    targetHeight = stageWidth / videoRatio;
+  } else {
+    targetHeight = stageHeight;
+    targetWidth = stageHeight * videoRatio;
+  }
+
+  iframe.style.width = `${Math.ceil(targetWidth)}px`;
+  iframe.style.height = `${Math.ceil(targetHeight)}px`;
+}
+
+function initTrailerCover() {
+  const wrapper = document.querySelector(".trailer-stage .trailer-media--iframe");
+  const iframe = wrapper ? wrapper.querySelector("iframe") : null;
+  if (!wrapper || !iframe) return;
+
+  fitCoverIframe();
+  window.addEventListener("resize", fitCoverIframe, { passive: true });
+  window.addEventListener("orientationchange", fitCoverIframe, { passive: true });
+
+  if (window.Vimeo && typeof window.Vimeo.Player === "function") {
+    const player = new window.Vimeo.Player(iframe);
+    Promise.all([player.getVideoWidth(), player.getVideoHeight()])
+      .then(([w, h]) => {
+        if (w > 0 && h > 0) {
+          wrapper.dataset.videoRatio = String(w / h);
+          fitCoverIframe();
+        }
+      })
+      .catch(() => {
+        // Keep fallback ratio if Vimeo metadata isn't exposed
+      });
+  }
+}
+
+initTrailerCover();
+
+initBriefReveal();
+applyLanguage();
