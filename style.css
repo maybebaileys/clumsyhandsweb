@@ -140,14 +140,30 @@ body {
   transition: background-color 180ms var(--ease), color 180ms var(--ease);
 }
 
+.nav-link--home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-home-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
 .nav-link:hover {
-  background: rgb(83, 227, 95);
-  color: #111111;
+  background: transparent;
+  color: rgb(83, 227, 95);
 }
 
 .nav-link.is-active {
-  color: rgb(0, 0, 0);
-  border: 1px solid rgb(255, 255, 255);
+  color:rgb(255, 255, 255);
+}
+
+.nav-link.is-active:hover {
+  color: rgb(83, 227, 95);
+  border-color: transparent;
 }
 
 .lang-btn {
@@ -591,6 +607,39 @@ body[data-page] {
 
 .media-row.is-two-col {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.media-row.is-rolling {
+  display: flex;
+  overflow-x: auto;
+  gap: 6px;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.media-row.is-rolling.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.media-row.is-rolling::-webkit-scrollbar {
+  display: none;
+}
+
+.media-row.is-rolling > .media-item {
+  flex: 0 0 auto;
+  width: auto;
+  height: 100%;
+}
+
+.media-row.is-rolling > .media-item.is-video {
+  aspect-ratio: 9 / 16;
+}
+
+.media-row.is-rolling iframe {
+  cursor: inherit !important;
+  pointer-events: none;
 }
 
 .media-item {

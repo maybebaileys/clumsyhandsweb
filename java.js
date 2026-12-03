@@ -20,9 +20,9 @@ const TRANSLATIONS = {
     about_title: "all about clumsy hands...•o0Ö ",
     about_bio:
       "🐛毳手 clumsy hands is a lil animated caterpillar created by a gang of animation enthusiasts in China. We are trying to use animation as an original medium to reach further artistic possibilities. We make animation, illustration, moving images, and visual design, specialising in hand making process. ",
-    meta_disc_label: "clients",
-    meta_disc_val: "GIADA, TENCENT, SHANGXIA, SHORT SENTENCE, OSUGA",
-    meta_social_label: "follow",
+    meta_disc_label: "selected clients",
+    meta_disc_val: "GIADA, Tentent, SHANGXIA, Short Sentence, OSUGA",
+    meta_social_label: "connect",
     meta_inquiries_label: "say hello",
     meta_location_label: "location",
     meta_location_val: "worldwide fully remote production",
@@ -53,7 +53,7 @@ const TRANSLATIONS = {
     toggle_label: "EN",
     nav_home: "首页",
     nav_work: "作品",
-    nav_about: "关于我们",
+    nav_about: "关于",
     trailer_kicker: "一只动感毛毛虫 🐛 近期作品合集",
     trailer_enter: "更多作品 →",
     projects_title: "精选作品",
@@ -100,6 +100,7 @@ let hasRenderedProjects = false;
 const langToggleBtn = document.getElementById("lang-toggle");
 const projectGrid = document.getElementById("project-grid");
 const modal = document.getElementById("project-modal");
+let rollingResizeHandler = null;
 
 function t(key) {
   return TRANSLATIONS[currentLang][key] || TRANSLATIONS.en[key] || "";
@@ -210,7 +211,7 @@ function extractVimeoId(input = "") {
   return /^\d+$/.test(digits) ? digits : "";
 }
 
-function buildVimeoEmbedUrl(videoIdOrUrl, autoplay = true) {
+function buildVimeoEmbedUrl(videoIdOrUrl, autoplay = true, loop = false, background = false) {
   const id = extractVimeoId(videoIdOrUrl);
   const params = new URLSearchParams({
     dnt: "1",
@@ -220,6 +221,8 @@ function buildVimeoEmbedUrl(videoIdOrUrl, autoplay = true) {
     params.set("autoplay", "1");
     params.set("muted", "1");
   }
+  if (loop) params.set("loop", "1");
+  if (background) params.set("background", "1");
   return `https://player.vimeo.com/video/${encodeURIComponent(id)}?${params.toString()}`;
 }
 
@@ -235,7 +238,9 @@ function mountVideoPlayer(container, entry, title) {
   } else if (type === "vimeo") {
     const src = buildVimeoEmbedUrl(
       entry.videoId || entry.videoUrl || entry.videoSrc,
-      Boolean(entry.poster)
+      entry.autoplay === true || Boolean(entry.poster),
+      entry.loop === true,
+      entry.background === true
     );
     container.innerHTML = `
       <iframe
@@ -391,6 +396,107 @@ function updateModalHeader(project) {
   renderCreditsBlock(project);
 }
 
+function startRollingMedia(row) {
+  let direction = 1;
+  let isPaused = false;
+  let isPointerOver = false;
+  let hasFocus = false;
+  let isDragging = false;
+  let previousTime = 0;
+  let dragStartX = 0;
+  let dragStartScrollLeft = 0;
+  const cursorDot = document.querySelector(".cursor-dot");
+
+  row.tabIndex = 0;
+  row.setAttribute("role", "region");
+  row.setAttribute("aria-label", row.dataset.projectTitle);
+
+  row.addEventListener("pointerenter", () => {
+    isPointerOver = true;
+    isPaused = true;
+    if (cursorDot) cursorDot.style.opacity = "0";
+  });
+  row.addEventListener("pointerleave", () => {
+    isPointerOver = false;
+    isPaused = hasFocus || isDragging;
+    if (cursorDot) cursorDot.style.opacity = isDragging ? "0" : "1";
+  });
+  row.addEventListener("focusin", () => {
+    hasFocus = true;
+    isPaused = true;
+  });
+  row.addEventListener("focusout", () => {
+    hasFocus = false;
+    isPaused = isPointerOver || isDragging;
+  });
+  row.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "touch" || event.button !== 0) return;
+    isDragging = true;
+    isPaused = true;
+    dragStartX = event.clientX;
+    dragStartScrollLeft = row.scrollLeft;
+    row.classList.add("is-dragging");
+    row.setPointerCapture(event.pointerId);
+    if (cursorDot) cursorDot.style.opacity = "0";
+    event.preventDefault();
+  });
+  row.addEventListener("pointermove", (event) => {
+    if (!isDragging) return;
+    row.scrollLeft = dragStartScrollLeft - (event.clientX - dragStartX);
+  });
+
+  const finishDragging = (event) => {
+    if (!isDragging) return;
+    isDragging = false;
+    isPaused = isPointerOver || hasFocus;
+    row.classList.remove("is-dragging");
+    if (row.hasPointerCapture(event.pointerId)) {
+      row.releasePointerCapture(event.pointerId);
+    }
+    if (cursorDot && !isPointerOver) cursorDot.style.opacity = "1";
+  };
+  row.addEventListener("pointerup", finishDragging);
+  row.addEventListener("pointercancel", finishDragging);
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  function roll(timestamp) {
+    if (!row.isConnected) return;
+
+    const elapsed = previousTime ? Math.min(timestamp - previousTime, 50) : 0;
+    previousTime = timestamp;
+
+    const maxScroll = row.scrollWidth - row.clientWidth;
+    if (!isPaused && maxScroll > 0) {
+      row.scrollLeft += direction * elapsed * 0.025;
+
+      if (row.scrollLeft >= maxScroll) {
+        row.scrollLeft = maxScroll;
+        direction = -1;
+      } else if (row.scrollLeft <= 0) {
+        row.scrollLeft = 0;
+        direction = 1;
+      }
+    }
+
+    window.requestAnimationFrame(roll);
+  }
+
+  window.requestAnimationFrame(roll);
+}
+
+function fitRollingRowsToModal(rows) {
+  if (!modal || !modal.open) return;
+
+  const modalRect = modal.getBoundingClientRect();
+  rows.forEach((row) => {
+    if (!row.isConnected) return;
+
+    const rowTop = row.getBoundingClientRect().top - modalRect.top + modal.scrollTop;
+    row.style.height = `${Math.max(180, modal.clientHeight - rowTop)}px`;
+  });
+}
+
 function openProject(project) {
   if (!modal) return;
   activeProject = project;
@@ -399,6 +505,7 @@ function openProject(project) {
 
   updateModalHeader(project);
   gallery.innerHTML = "";
+  modal.scrollTop = 0;
 
   const blocks = project.media || [];
   let i = 0;
@@ -407,7 +514,18 @@ function openProject(project) {
     const current = blocks[i];
     const next = blocks[i + 1];
 
-    if (current.layout === "pair" && next && next.layout === "pair") {
+    if (current.layout === "rolling") {
+      const row = document.createElement("div");
+      row.className = "media-row is-rolling";
+      row.dataset.projectTitle = title;
+
+      while (i < blocks.length && blocks[i].layout === "rolling") {
+        row.appendChild(createMediaElement(blocks[i], title));
+        i += 1;
+      }
+
+      gallery.appendChild(row);
+    } else if (current.layout === "pair" && next && next.layout === "pair") {
       const row = document.createElement("div");
       row.className = "media-row is-two-col";
       row.appendChild(createMediaElement(current, title));
@@ -428,6 +546,17 @@ function openProject(project) {
   } else {
     modal.setAttribute("open", "");
   }
+  const rollingRows = Array.from(gallery.querySelectorAll(".media-row.is-rolling"));
+  if (rollingRows.length) {
+    const fitRows = () => fitRollingRowsToModal(rollingRows);
+    rollingResizeHandler = fitRows;
+    window.addEventListener("resize", fitRows);
+    gallery.querySelectorAll("img").forEach((image) => {
+      image.addEventListener("load", fitRows, { once: true });
+    });
+    fitRows();
+    rollingRows.forEach(startRollingMedia);
+  }
   const cursorDot = document.querySelector(".cursor-dot");
   if (cursorDot) modal.appendChild(cursorDot);
 }
@@ -435,6 +564,10 @@ function openProject(project) {
 function closeProject() {
   if (!modal) return;
   activeProject = null;
+  if (rollingResizeHandler) {
+    window.removeEventListener("resize", rollingResizeHandler);
+    rollingResizeHandler = null;
+  }
   document.getElementById("modal-gallery").innerHTML = "";
   if (typeof modal.close === "function" && modal.open) {
     modal.close();
@@ -442,7 +575,10 @@ function closeProject() {
     modal.removeAttribute("open");
   }
   const cursorDot = document.querySelector(".cursor-dot");
-  if (cursorDot) document.body.appendChild(cursorDot);
+  if (cursorDot) {
+    cursorDot.style.opacity = "1";
+    document.body.appendChild(cursorDot);
+  }
 }
 
 function renderProjects() {
@@ -950,30 +1086,41 @@ const PROJECTS = [
     ],
     media: [
       {
+        layout: "rolling",
+        kind: "video",
+        videoType: "vimeo",
+        autoplay: true,
+        loop: true,
+        background: true,
+        videoId: "1238810595"
+      },
+      {
+        layout: "rolling",
+        kind: "video",
+        videoType: "vimeo",
+        autoplay: true,
+        loop: true,
+        background: true,
+        videoId: "1238810825"
+      },
+      {
+        layout: "rolling",
+        kind: "video",
+        videoType: "vimeo",
+        autoplay: true,
+        loop: true,
+        background: true,
+        videoId: "1238810904"
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/shortsentencess25storyboard.jpg`
+      },
+      {
         layout: "single",
         kind: "image",
         src: `${ROOT}assets/shortsentencess25.gif`
-      },
-       {
-        layout: "single",
-        kind: "video",
-        videoType: "vimeo",
-        videoId: "1238810595",
-        poster: `${ROOT}assets/ss25119201080 copy.jpg`
-      },
-      {
-        layout: "single",
-        kind: "video",
-        videoType: "vimeo",
-        videoId: "1238810825",
-        poster: `${ROOT}assets/ss2521920X080 copy.jpg`
-      },
-      {
-        layout: "single",
-        kind: "video",
-        videoType: "vimeo",
-        videoId: "1238810904",
-        poster: `${ROOT}assets/ss2531080_1920 copy.jpg`
       }
     ]
   },
@@ -1028,6 +1175,144 @@ const PROJECTS = [
     ]
   },
   {
+    id: "GIADA04",
+    title: { en: "GIADA Mother's Day 2025", zh: "GIADA 2025 母亲节动态插画" },
+    client: {
+      name: { en: "GIADA", zh: "GIADA" },
+      url: "https://www.giada.com/"
+    },
+    cardSub: { en: "Illustration, 2D animation", zh: "插画，二维动画" },
+    year: "2025",
+    ratioClass: "ratio-16-9",
+    thumb: `${ROOT}assets/giadamotherthumb.gif`,
+    description: {
+      en: "Animated illustrations for GIADA's Mother's Day Campaign.",
+      zh: "为GIADA母亲节特辑创作的动态插画"
+    },
+    credits: [
+      {
+        name: { en: "Production: clumsy hands | Illustration: Yujie Xu, Onon Li | Animation: clumsy hands", zh: "制作：毳手 clumsy hands | 插画：yujie, Onon | 动画：毳手clumsy hands" },
+      }
+    ],
+    media: [
+      {
+        layout: "single",
+        kind: "video",
+        videoType: "vimeo",
+        autoplay: true,
+        loop: true,
+        background: true,
+        videoId: "1238808820"
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/giadamother1.jpg`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/giadamother2.jpg`
+      }
+    ]
+  },
+  {
+    id: "GIADA03",
+    title: { en: "GIADA Christmas 2024", zh: "GIADA 2024 圣诞动态插画" },
+    client: {
+      name: { en: "GIADA", zh: "GIADA" },
+      url: "https://www.giada.com/"
+    },
+    cardSub: { en: "Illustration, 2D animation", zh: "插画，二维动画" },
+    year: "2024",
+    ratioClass: "ratio-16-9",
+    thumb: `${ROOT}assets/giadachritmasthumb.jpg`,
+    description: {
+      en: "Animated illustrations for GIADA's Chritmas collection.",
+      zh: "为GIADA秋冬系列创作的圣诞动态插画"
+    },
+    credits: [
+      {
+        name: { en: "Production: clumsy hands | Illustration: Yujie Xu, Onon Li | Animation: clumsy hands", zh: "制作：毳手 clumsy hands | 插画：yujie, Onon | 动画：毳手clumsy hands" },
+      }
+    ],
+    media: [
+      {
+        layout: "rolling",
+        kind: "video",
+        videoType: "vimeo",
+        autoplay: true,
+        loop: true,
+        background: true,
+        videoId: "1238806107"
+      },
+      {
+        layout: "rolling",
+        kind: "video",
+        videoType: "vimeo",
+        autoplay: true,
+        loop: true,
+        background: true,
+        videoId: "1238806601"
+      },
+      {
+        layout: "rolling",
+        kind: "video",
+        videoType: "vimeo",
+        autoplay: true,
+        loop: true,
+        background: true,
+        videoId: "1238806606"
+      },
+      {
+        layout: "rolling",
+        kind: "video",
+        videoType: "vimeo",
+        autoplay: true,
+        loop: true,
+        background: true,
+        videoId: "1238806603"
+      },
+      {
+        layout: "rolling",
+        kind: "video",
+        videoType: "vimeo",
+        autoplay: true,
+        loop: true,
+        background: true,
+        videoId: "1238806602"
+      },
+      {
+        layout: "rolling",
+        kind: "video",
+        videoType: "vimeo",
+        autoplay: true,
+        loop: true,
+        background: true,
+        videoId: "1238806644"
+      },
+      {
+        layout: "rolling",
+        kind: "video",
+        videoType: "vimeo",
+        autoplay: true,
+        loop: true,
+        background: true,
+        videoId: "1238806694"
+      },
+      {
+        layout: "rolling",
+        kind: "video",
+        videoType: "vimeo",
+        autoplay: true,
+        loop: true,
+        background: true,
+        videoId: "1238806695"
+      }
+    ]
+  },
+  
+  {
     id: "blackdogpub",
     title: { en: "Black Dog Pub Identity", zh: "黑狗酒馆品牌视频" },
     client: {
@@ -1069,77 +1354,6 @@ const PROJECTS = [
         layout: "single",
         kind: "image",
         src: `${ROOT}assets/blackdog4.jpg`
-      }
-    ]
-  },
-   {
-    id: "GIADA03",
-    title: { en: "GIADA Christmas 2024", zh: "GIADA 2024 圣诞动态插画" },
-    client: {
-      name: { en: "GIADA", zh: "GIADA" },
-      url: "https://www.giada.com/"
-    },
-    cardSub: { en: "Illustration, 2D animation", zh: "插画，二维动画" },
-    year: "2024",
-    ratioClass: "ratio-16-9",
-    thumb: `${ROOT}assets/giadachritmasthumb.jpg`,
-    description: {
-      en: "Animated illustrations for GIADA's Chritmas collection.",
-      zh: "为GIADA秋冬系列创作的圣诞动态插画"
-    },
-    credits: [
-      {
-        name: { en: "Production: clumsy hands | Illustration: Yujie Xu, Onon Li | Animation: clumsy hands", zh: "制作：毳手 clumsy hands | 插画：yujie, Onon | 动画：毳手clumsy hands" },
-      }
-    ],
-    media: [
-      {
-        layout: "pair",
-        kind: "video",
-        videoType: "vimeo",
-        videoId: "1238806107"
-      },
-      {
-        layout: "pair",
-        kind: "video",
-        videoType: "vimeo",
-        videoId: "1238806601"
-      },
-      {
-        layout: "pair",
-        kind: "video",
-        videoType: "vimeo",
-        videoId: "1238806606"
-      },
-      {
-        layout: "pair",
-        kind: "video",
-        videoType: "vimeo",
-        videoId: "1238806603"
-      },
-      {
-        layout: "pair",
-        kind: "video",
-        videoType: "vimeo",
-        videoId: "1238806602"
-      },
-      {
-        layout: "pair",
-        kind: "video",
-        videoType: "vimeo",
-        videoId: "1238806644"
-      },
-      {
-        layout: "pair",
-        kind: "video",
-        videoType: "vimeo",
-        videoId: "1238806694"
-      },
-      {
-        layout: "pair",
-        kind: "video",
-        videoType: "vimeo",
-        videoId: "1238806695"
       }
     ]
   }
@@ -1222,8 +1436,8 @@ function initGreenCursor() {
   }, { passive: true });
 
   function followCursor() {
-    x += (targetX - x) * 0.16;
-    y += (targetY - y) * 0.16;
+    x += (targetX - x) * 0.1;
+    y += (targetY - y) * 0.1;
     dot.style.transform = `translate3d(${x - radius}px, ${y - radius}px, 0)`;
     window.requestAnimationFrame(followCursor);
   }
