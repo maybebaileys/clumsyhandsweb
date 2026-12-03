@@ -1426,6 +1426,8 @@ function initGreenCursor() {
 
   const interactiveSelector =
     'a[href], button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), [role="button"]';
+  const homeEnterSelector =
+    document.body.dataset.page === "home" ? ".home-enter-link" : null;
   const radius = 7;
   let targetX = -20;
   let targetY = -20;
@@ -1436,7 +1438,10 @@ function initGreenCursor() {
     const target = event.target instanceof Element
       ? event.target.closest(interactiveSelector)
       : null;
+    const isHomeEnter = homeEnterSelector && event.target instanceof Element
+      && event.target.closest(homeEnterSelector);
     dot.classList.toggle("is-clickable", Boolean(target));
+    dot.classList.toggle("is-home-enter", Boolean(isHomeEnter));
     targetX = Math.max(radius, Math.min(event.clientX, window.innerWidth - radius));
     targetY = Math.max(radius, Math.min(event.clientY, window.innerHeight - radius));
   }, { passive: true });

@@ -32,7 +32,7 @@ body {
   min-height: 100dvh;
   background: var(--bg);
   color: var(--ink);
-  font-family: Libre Baskerville, Noto Sans SC, sans-serif;
+  font-family: "Libre Baskerville", "Noto Sans SC", sans-serif, serif;
   -moz-osx-font-smoothing: grayscale;
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: none;
@@ -87,6 +87,20 @@ body {
 .cursor-dot.is-clickable::after {
   opacity: 1;
   transform: translate(-50%, -50%) scale(1.3);
+}
+
+body[data-page="home"] .cursor-dot.is-home-enter::after {
+  content: "enter:.•o0Ö>>";
+  width: auto;
+  height: auto;
+  background: none;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) scale(1);
 }
 
 @media (hover: hover) and (pointer: fine) {
