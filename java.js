@@ -233,7 +233,10 @@ function mountVideoPlayer(container, entry, title) {
       </video>
     `;
   } else if (type === "vimeo") {
-    const src = buildVimeoEmbedUrl(entry.videoId || entry.videoUrl || entry.videoSrc, true);
+    const src = buildVimeoEmbedUrl(
+      entry.videoId || entry.videoUrl || entry.videoSrc,
+      Boolean(entry.poster)
+    );
     container.innerHTML = `
       <iframe
         src="${src}"
@@ -1046,6 +1049,13 @@ const PROJECTS = [
     ],
     media: [
       {
+        layout: "single",
+        kind: "video",
+        videoType: "youtube",
+        videoId: "2gdLd-_vEmk",
+        poster: `${ROOT}assets/blackdog1.gif`
+      },
+      {
         layout: "pair",
         kind: "image",
         src: `${ROOT}assets/blackdog2.jpg`
@@ -1059,6 +1069,77 @@ const PROJECTS = [
         layout: "single",
         kind: "image",
         src: `${ROOT}assets/blackdog4.jpg`
+      }
+    ]
+  },
+   {
+    id: "GIADA03",
+    title: { en: "GIADA Christmas 2024", zh: "GIADA 2024 圣诞动态插画" },
+    client: {
+      name: { en: "GIADA", zh: "GIADA" },
+      url: "https://www.giada.com/"
+    },
+    cardSub: { en: "Illustration, 2D animation", zh: "插画，二维动画" },
+    year: "2024",
+    ratioClass: "ratio-16-9",
+    thumb: `${ROOT}assets/giadachritmasthumb.jpg`,
+    description: {
+      en: "Animated illustrations for GIADA's Chritmas collection.",
+      zh: "为GIADA秋冬系列创作的圣诞动态插画"
+    },
+    credits: [
+      {
+        name: { en: "Production: clumsy hands | Illustration: Yujie Xu, Onon Li | Animation: clumsy hands", zh: "制作：毳手 clumsy hands | 插画：yujie, Onon | 动画：毳手clumsy hands" },
+      }
+    ],
+    media: [
+      {
+        layout: "pair",
+        kind: "video",
+        videoType: "vimeo",
+        videoId: "1238806107"
+      },
+      {
+        layout: "pair",
+        kind: "video",
+        videoType: "vimeo",
+        videoId: "1238806601"
+      },
+      {
+        layout: "pair",
+        kind: "video",
+        videoType: "vimeo",
+        videoId: "1238806606"
+      },
+      {
+        layout: "pair",
+        kind: "video",
+        videoType: "vimeo",
+        videoId: "1238806603"
+      },
+      {
+        layout: "pair",
+        kind: "video",
+        videoType: "vimeo",
+        videoId: "1238806602"
+      },
+      {
+        layout: "pair",
+        kind: "video",
+        videoType: "vimeo",
+        videoId: "1238806644"
+      },
+      {
+        layout: "pair",
+        kind: "video",
+        videoType: "vimeo",
+        videoId: "1238806694"
+      },
+      {
+        layout: "pair",
+        kind: "video",
+        videoType: "vimeo",
+        videoId: "1238806695"
       }
     ]
   }
