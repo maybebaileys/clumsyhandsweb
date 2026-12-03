@@ -167,16 +167,22 @@ body[data-page="home"] .site-nav {
   left: 50%;
   z-index: 2;
   display: block;
-  width: min(250px, calc(100vw - 32px), calc((100dvh - 48px) * 0.75));
+  width: min(300px, calc(100vw - 32px), calc((100dvh - 48px) * 0.75));
+  aspect-ratio: 1;
   overflow: visible;
   transform: translate(-50%, -50%);
   filter: drop-shadow(0 8px 6px rgba(0, 0, 0, 0.12));
 }
 
 .home-enter-link img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
   display: block;
-  width: 100%;
+  width: 300%;
+  max-width: none;
   height: auto;
+  transform: translate(-50%, -50%);
 }
 
 .site-nav {
@@ -418,6 +424,17 @@ body[data-page] {
   height: 100%;
   object-fit: cover;
   display: block;
+}
+
+@media (max-width: 767px) {
+  .project-grid .thumb-frame {
+    aspect-ratio: 16 / 9;
+  }
+
+  .project-grid .thumb-frame img {
+    height: 100%;
+    object-fit: cover;
+  }
 }
 
 .project-card:hover .thumb-frame img {
@@ -754,6 +771,7 @@ body[data-page] {
 .about-media {
   width: calc(100% + 24px);
   margin: 0 -12px;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
 }
 
@@ -767,7 +785,7 @@ body[data-page] {
 .about-media img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   object-fit: cover;
 }
 

@@ -794,7 +794,7 @@ const PROJECTS = [
     },
     credits: [
       {
-        name: { en: "Production: clumsy hands | Art Direction & Lumen Printing: Onon Li | Creative Direction & Post-Production: Yujie Xu", zh: "制作：毳手 clumsy hands | 美术指导与流明摄影：Onono | 创意指导与后期制作：yujie" },
+        name: { en: "Production: clumsy hands | Art Direction & Lumen Printing: Onon Li | Creative Direction & Post-Production: Yujie Xu", zh: "制作：毳手 clumsy hands | 美术指导与流明摄影：Onon | 创意指导与后期制作：yujie" },
       }
     ],
     media: [
