@@ -1424,6 +1424,8 @@ function initGreenCursor() {
   dot.setAttribute("aria-hidden", "true");
   document.body.appendChild(dot);
 
+  const interactiveSelector =
+    'a[href], button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), [role="button"]';
   const radius = 7;
   let targetX = -20;
   let targetY = -20;
@@ -1431,6 +1433,10 @@ function initGreenCursor() {
   let y = targetY;
 
   window.addEventListener("mousemove", (event) => {
+    const target = event.target instanceof Element
+      ? event.target.closest(interactiveSelector)
+      : null;
+    dot.classList.toggle("is-clickable", Boolean(target));
     targetX = Math.max(radius, Math.min(event.clientX, window.innerWidth - radius));
     targetY = Math.max(radius, Math.min(event.clientY, window.innerHeight - radius));
   }, { passive: true });
