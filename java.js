@@ -774,6 +774,11 @@ const PROJECTS = [
         layout: "single",
         kind: "image",
         src: `${ROOT}assets/giada_horsedesign.jpg`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/giadahorseredpacket.png`
       }
     ]
   },
@@ -798,6 +803,11 @@ const PROJECTS = [
       }
     ],
     media: [
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/flowerontherockpod.jpg`
+      },
       {
         layout: "pair",
         kind: "image",
@@ -847,6 +857,11 @@ const PROJECTS = [
         layout: "pair",
         kind: "image",
         src: `${ROOT}assets/flowerontherockS8SP10.jpg`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/flowerontherockbts.jpg`
       }
     ]
   },
@@ -884,9 +899,14 @@ const PROJECTS = [
         src: `${ROOT}assets/shortsentencegif1.gif`
       },
       {
-        layout: "single",
+        layout: "pair",
         kind: "image",
         src: `${ROOT}assets/shortsentencepic1.jpg`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/shortsentencepic0.jpg`
       },
       {
         layout: "pair",
@@ -912,6 +932,11 @@ const PROJECTS = [
         layout: "pair",
         kind: "image",
         src: `${ROOT}assets/ssrabbitpacket2.png`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/shortsentencerabbitbts.jpg`
       }
     ]
   },
