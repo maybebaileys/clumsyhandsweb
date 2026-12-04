@@ -736,6 +736,26 @@ const PROJECTS = [
         poster: `${ROOT}assets/giadahorse04.jpg`
       },
       {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/giadahorsever1.png`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/giadahorsever2.png`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/giadahorsever3.png`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/giadahorsever4.png`
+      },
+      {
         layout: "single",
         kind: "image",
         src: `${ROOT}assets/giadahorsestoryboard.jpg`
@@ -1548,4 +1568,8 @@ initGreenCursor();
 initTrailerCover();
 
 initBriefReveal();
+const aboutMediaRoll = document.querySelector(".about-marquee");
+if (aboutMediaRoll) {
+  startRollingMedia(aboutMediaRoll);
+}
 applyLanguage();

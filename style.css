@@ -44,8 +44,8 @@ body {
   top: 0;
   left: 0;
   z-index: 1000;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   pointer-events: none;
   mix-blend-mode: difference;
   transform: translate3d(-20px, -20px, 0);
@@ -797,7 +797,20 @@ body[data-page] {
 .about-marquee {
   width: 100%;
   height: 100%;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.about-marquee.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.about-marquee::-webkit-scrollbar {
+  display: none;
 }
 
 .about-marquee-track,
@@ -805,14 +818,6 @@ body[data-page] {
   display: flex;
   width: max-content;
   height: 100%;
-}
-
-.about-marquee-track {
-  animation: about-marquee-scroll 80s linear infinite;
-}
-
-.about-marquee:hover .about-marquee-track {
-  animation-play-state: paused;
 }
 
 .about-marquee-group {
@@ -828,22 +833,10 @@ body[data-page] {
   object-fit: cover;
 }
 
-@keyframes about-marquee-scroll {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 @media (min-width: 768px) {
   .about-media {
     width: calc(100% + 40px);
     margin: 0 -20px;
-  }
-}
-
-@media (max-width: 767px) {
-  .about-marquee-track {
-    animation-duration: 40s;
   }
 }
 
@@ -1097,18 +1090,6 @@ body[data-page] {
     opacity: 1;
     transition: none;
     will-change: auto;
-  }
-
-  .about-marquee-track {
-    animation: none;
-  }
-
-  .about-marquee-group[aria-hidden="true"] {
-    display: none;
-  }
-
-  .about-marquee {
-    overflow-x: auto;
   }
 
   .project-card--reveal,
