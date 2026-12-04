@@ -4,7 +4,6 @@
    ========================================================================== */
 
 const ROOT = document.body.dataset.root || "";
-const SITE_URL = "https://clumsyhands.party";
 
 const TRANSLATIONS = {
   en: {
@@ -25,29 +24,7 @@ const TRANSLATIONS = {
     meta_social_label: "connect",
     meta_inquiries_label: "say hello",
     meta_location_label: "location",
-    meta_location_val: "worldwide fully remote production",
-    scroll_or_text: "or...•*¨*•",
-    brief_title: "Feel free to share your project here •*•.¸•*¨*• ",
-    form_name_label: "name / brand",
-    form_name_ph: "clumsy hands",
-    form_email_label: "email",
-    form_type_label: "type of project",
-    opt_commercial: "animation commercial",
-    opt_brand: "brand / logo animation",
-    opt_illustration: "illustration",
-    opt_design: "poster & key visual design",
-    opt_mv: "music video",
-    opt_cd: "art & creative direction",
-    form_budget_label: "estimated budget",
-    form_time_label: "target delivery",
-    form_time_ph: "e.g. late q2 / 6 weeks",
-    form_notes_label: "brief & references",
-    form_notes_ph: "please share your project details, runtime, aspect ratios, deliverables or visual references...",
-    form_submit: "send brief",
-    status_sending: "sending •*•.¸•*¨*•",
-    status_sent: "brief received! we will get back to you as soon as possible ：）",
-    status_error: "could not send automatically. please email info@clumsyhands.party",
-    status_mailto_opening: "opening your email app..."
+    meta_location_val: "worldwide fully remote production"
   },
   zh: {
     toggle_label: "EN",
@@ -67,29 +44,7 @@ const TRANSLATIONS = {
     meta_social_label: "关注我们",
     meta_inquiries_label: "打个招呼",
     meta_location_label: "工作模式",
-    meta_location_val: "全球远程协作",
-    scroll_or_text: "或...•*¨*•",
-    brief_title: "在这里与我们分享您的项目需求 •*•.¸•*¨*• ",
-    form_name_label: "姓名 / 品牌",
-    form_name_ph: "毳手",
-    form_email_label: "电子邮箱",
-    form_type_label: "项目类型",
-    opt_commercial: "动画广告",
-    opt_brand: "品牌视频/LOGO演绎",
-    opt_illustration: "插画",
-    opt_design: "海报 & 主视觉设计",
-    opt_mv: "音乐视频",
-    opt_cd: "美术 & 创意指导",
-    form_budget_label: "预计预算",
-    form_time_label: "期望交付时间",
-    form_time_ph: "例如：今年第二季度末 / 6周",
-    form_notes_label: "项目简述与参考",
-    form_notes_ph: "请简述创意方向、时长、画幅比例和大小、最终交付文件清单或视觉参考链接……",
-    form_submit: "提交需求",
-    status_sending: "正在发送 •*•.¸•*¨*•",
-    status_sent: "已收到您的项目需求，我们会尽快回复：）",
-    status_error: "自动发送失败，请直接发送邮件至 info@clumsyhands.party",
-    status_mailto_opening: "正在打开您的邮件应用..."
+    meta_location_val: "全球远程协作"
   }
 };
 
@@ -116,50 +71,6 @@ function isSafeUrl(url) {
   if (!url || typeof url !== "string") return false;
   const trimmed = url.trim();
   return /^https?:\/\//i.test(trimmed) || trimmed.startsWith("/");
-}
-
-/* Info page: reveal the project brief when it enters the viewport */
-function initBriefReveal() {
-  const briefCol = document.querySelector(".brief-col");
-  if (!briefCol) return;
-
-  // Respect users who prefer reduced motion
-  const reduceMotion =
-    window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-if (reduceMotion) {
-  briefCol.classList.add("brief-reveal", "is-visible");
-  return;
-}
-  // Activate the hidden starting state
-  briefCol.classList.add("brief-reveal");
-
-  // Fallback for browsers without IntersectionObserver
-  if (!("IntersectionObserver" in window)) {
-    briefCol.classList.add("is-visible");
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-
-        briefCol.classList.add("is-visible");
-
-        // Reveal only once
-        observer.unobserve(briefCol);
-      });
-    },
-    {
-      root: null,
-      rootMargin: "0px 0px -8% 0px",
-      threshold: 0.08
-    }
-  );
-
-  observer.observe(briefCol);
 }
 
 function applyLanguage() {
@@ -681,44 +592,6 @@ if (modal) {
   });
 }
 
-const briefForm = document.getElementById("brief-form");
-const briefStatus = document.getElementById("brief-status");
-
-if (briefForm && briefStatus) {
-  briefForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const data = Object.fromEntries(new FormData(briefForm).entries());
-    const ENDPOINT_URL = "";
-
-    if (!ENDPOINT_URL) {
-      if (!briefForm.reportValidity()) return;
-
-      const subject = encodeURIComponent(`Project Brief (${SITE_URL}) — ${data.name} (${data.deliverable})`);
-      const body = encodeURIComponent(
-        `Source: ${SITE_URL}\nName/Studio: ${data.name}\nEmail: ${data.email}\nDeliverable: ${data.deliverable}\nBudget: ${data.budget}\nTimeline: ${data.timeline}\n\nNotes:\n${data.notes}`
-      );
-      briefStatus.textContent = t("status_mailto_opening");
-      window.location.href = `mailto:info@clumsyhands.party?subject=${subject}&body=${body}`;
-      return;
-    }
-
-    briefStatus.textContent = t("status_sending");
-    try {
-      const res = await fetch(ENDPOINT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(data)
-      });
-      if (!res.ok) throw new Error("Request failed");
-      briefStatus.textContent = t("status_sent");
-      briefForm.reset();
-    } catch {
-      briefStatus.textContent = t("status_error");
-    }
-  });
-}
-
-
 /* ==========================================================================
    PART 2: UPDATE WHEN ADDING / EDITING PROJECTS
    Each project has a grid thumbnail (`ratioClass`, `thumb`) and a `media` stack
@@ -742,7 +615,7 @@ const PROJECTS = [
     ratioClass: "ratio-16-9",
     thumb: `${ROOT}assets/giadahorsethumb.gif`,
     description: {
-      en: "For GIADA's CNY 2026 collection: A frame-by-frame 2D animation for the Year of the Horse, where the scroll unfolds and the spirited horse travels between Eastern landscapes and Western mystery garden, celebrating a new season of freedom and abundance.",
+      en: "For GIADA's CNY 2026 collection: A frame-by-frame 2D animation for the Year of the Horse, where the scroll unfolds and the spirited horse travels between Eastern landscapes and Western mystery gardens, celebrating a new season of freedom and abundance.",
       zh: "为意大利静奢品牌GIADA制作的马年新春二维动画。画卷舒展，灵马游历于东方山水与西方秘境之间，致意自由丰盈的新春时节。"
     },
     credits: [
@@ -837,7 +710,7 @@ const PROJECTS = [
     ratioClass: "ratio-3-4",
     thumb: `${ROOT}assets/flowerontherockthumb.png`,
     description: {
-      en: "For GIADA's podcast 'Flower on the Rock Season8': We explore the experimental and surprising possibilities of lumen printings, using the flow of natural light to create an unpredictable development process with light, time, and flowers. This brings a natural visual expression of feminine power.",
+      en: "For GIADA's podcast 'Flower on the Rock' Season 8: We explore the experimental and surprising possibilities of lumen printings, using the flow of natural light to create an unpredictable development process with light, time, and flowers. This brings a natural visual expression of feminine power.",
       zh: "为意大利静奢品牌GIADA出品的播客《岩中花述》创作的第八季主视觉设计，在自然光的流动中展开一次实验与惊喜的探索。让光、时间与花共同完成不可预设的显影，为女性力量带来一种自然生长的视觉表达。"
     },
     credits: [
@@ -1551,12 +1424,10 @@ function initGreenCursor() {
   const homeEnterSelector =
     document.body.dataset.page === "home" ? ".home-enter-link" : null;
   const radius = 7;
-  let targetX = -20;
-  let targetY = -20;
-  let x = targetX;
-  let y = targetY;
 
-  window.addEventListener("mousemove", (event) => {
+  window.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "touch") return;
+
     const target = event.target instanceof Element
       ? event.target.closest(interactiveSelector)
       : null;
@@ -1564,18 +1435,10 @@ function initGreenCursor() {
       && event.target.closest(homeEnterSelector);
     dot.classList.toggle("is-clickable", Boolean(target));
     dot.classList.toggle("is-home-enter", Boolean(isHomeEnter));
-    targetX = Math.max(radius, Math.min(event.clientX, window.innerWidth - radius));
-    targetY = Math.max(radius, Math.min(event.clientY, window.innerHeight - radius));
-  }, { passive: true });
-
-  function followCursor() {
-    x += (targetX - x) * 0.1;
-    y += (targetY - y) * 0.1;
+    const x = Math.max(radius, Math.min(event.clientX, window.innerWidth - radius));
+    const y = Math.max(radius, Math.min(event.clientY, window.innerHeight - radius));
     dot.style.transform = `translate3d(${x - radius}px, ${y - radius}px, 0)`;
-    window.requestAnimationFrame(followCursor);
-  }
-
-  window.requestAnimationFrame(followCursor);
+  }, { passive: true });
 
   document.documentElement.addEventListener("mouseleave", () => {
     dot.style.opacity = "0";
@@ -1590,7 +1453,6 @@ initGreenCursor();
 
 initTrailerCover();
 
-initBriefReveal();
 const aboutMediaRoll = document.querySelector(".about-marquee");
 if (aboutMediaRoll) {
   startRollingMedia(aboutMediaRoll, true);

@@ -744,7 +744,7 @@ body[data-page] {
   background: rgba(17, 17, 17, 0.95);
 }
 
-/* 3. About & Brief */
+/* 3. About */
 .about-layout {
   display: grid;
   grid-template-columns: 1fr;
@@ -831,32 +831,12 @@ body[data-page] {
 
 .about-profile {
   display: block;
-  width: clamp(120px, 28vw, 168px);
+  width: clamp(80px, 22vw, 120px);
   aspect-ratio: 1;
   height: auto;
   margin: 0 auto 24px;
   border-radius: 50%;
   object-fit: cover;
-}
-
-.brief-col.brief-reveal {
-  min-width: 0;
-  width: calc(100% - 40px);
-  max-width: 540px;
-  margin: 0 auto;
-  opacity: 0;
-  transition: opacity 750ms ease;
-  will-change: opacity;
-}
-
-@media (min-width: 960px) and (orientation: landscape) {
-  .brief-col.brief-reveal {
-    width: calc(100% - 96px);
-  }
-}
-
-.brief-col.brief-reveal.is-visible {
-  opacity: 1;
 }
 
 @media (min-width: 960px) and (orientation: landscape) {
@@ -865,7 +845,7 @@ body[data-page] {
   }
 
   .about-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
     gap: 0;
     align-items: start;
     min-height: 100dvh;
@@ -888,7 +868,7 @@ body[data-page] {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 88px 48px 48px;
+    padding: 88px 48px 88px;
   }
 
   .about-below-fold {
@@ -896,8 +876,7 @@ body[data-page] {
   }
 }
 
-.about-col h1,
-.brief-col h2 {
+.about-col h1 {
   margin: 0 0 24px;
   font-size: 2rem;
   font-weight: 500;
@@ -944,106 +923,11 @@ body[data-page] {
   text-decoration: none;
 }
 
-.brief-form {
-  display: grid;
-  gap: 10px;
-  margin: 10px 0;
-  background: var(--surface);
-  border-radius: var(--radius-window);
-  padding: 0px;
-}
-
-.field-row {
-  display: grid;
-  gap: 6px;
-}
-
-.field-row label {
-    font-size: 0.98rem;
-  color: var(--muted);
-}
-
-.field-row input,
-.field-row select,
-.field-row textarea {
-  width: 100%;
-  font: inherit;
-    font-size: 0.98rem;
-  padding: 10px 12px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--bg);
-  color: var(--ink);
-}
-
-.field-row input:focus,
-.field-row select:focus,
-.field-row textarea:focus {
-  outline: 1px solid rgb(26, 168, 42);
-}
-
-.submit-btn {
-  appearance: none;
-  border: 0;
-  background: rgb(26, 168, 42);;
-  color: var(--surface);
-  font: inherit;
-    font-size: 0.98rem;
-  padding: 10px 18px;
-  border-radius: 999px;
-  cursor: pointer;
-  justify-self: start;
-  transition: opacity 180ms var(--ease);
-}
-
-.submit-btn:hover {
-  opacity: 0.56;
-}
-
-.brief-status {
-  margin: 0;
-    font-size: 0.98rem;
-  color: var(--muted);
-}
-
-/* "or.... ↓" prompt: centered, large minimal arrow */
-.scroll-or-arrow {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  margin: 48px auto 0;
-  width: fit-content;
-  color: var(--ink);
-  cursor: default;
-}
-
-.scroll-or-arrow .or-label {
-    font-size: 0.98rem;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-}
-
-.big-down-arrow {
-  display: block;
-  width: 28px;
-  height: auto;
-  animation: arrow-bob 2.2s var(--ease) infinite;
-}
-
-/* Project Brief: reveal when entering viewport */
-.brief-col.brief-reveal {
-  opacity: 0;
-  transform: translateY(40px);
-  transition:
-    opacity 750ms ease,
-    transform 750ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
-}
-
-.brief-col.brief-reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+.meta-list a .email-arrow {
+  width: 1.2em;
+  height: 1.2em;
+  margin-left: 0.3em;
+  vertical-align: middle;
 }
 
 /* Accessibility */
@@ -1055,13 +939,6 @@ body[data-page] {
   .project-modal,
   .project-modal::backdrop {
     animation: none;
-  }
-
-  .brief-col.brief-reveal,
-  .brief-col.brief-reveal.is-visible {
-    opacity: 1;
-    transition: none;
-    will-change: auto;
   }
 
   .project-card--reveal,

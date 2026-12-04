@@ -119,78 +119,19 @@
             </div>
             <div>
               <dt data-i18n="meta_inquiries_label">say hello</dt>
-              <dd><a href="mailto:info@clumsyhands.party">info@clumsyhands.party</a></dd>
+              <dd>
+                <a href="mailto:info@clumsyhands.party">
+                  info@clumsyhands.party<svg class="email-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                    <path d="M2.5 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </a>
+              </dd>
             </div>
           </dl>
 
-          <div class="scroll-or-arrow" aria-hidden="true">
-            <span class="or-label" data-i18n="scroll_or_text">or....</span>
-            <svg class="big-down-arrow" viewBox="0 0 32 44" width="32" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-              <line x1="16" y1="2" x2="16" y2="42" />
-              <polyline points="5,31 16,42 27,31" />
-            </svg>
-          </div>
         </div>
       </section>
 
-      <section class="brief-col" id="brief">
-  <div>
-    <h2 data-i18n="brief_title">project brief</h2>
-    <form id="brief-form" class="brief-form" novalidate>
-            <div class="field-row">
-              <label for="client-name" data-i18n="form_name_label">name / studio</label>
-              <input id="client-name" name="name" type="text" required data-i18n-placeholder="form_name_ph" placeholder="alex rivera" />
-            </div>
-
-            <div class="field-row">
-              <label for="client-email" data-i18n="form_email_label">email</label>
-              <input id="client-email" name="email" type="email" required placeholder="xxx@company.com" />
-            </div>
-
-            <div class="field-row">
-              <label for="project-type" data-i18n="form_type_label">deliverable</label>
-              <select id="project-type" name="deliverable">
-                <option value="animation commercial" data-i18n="opt_commercial">animation commercial</option>
-                <option value="brand / logo animation" data-i18n="opt_brand">brand / logo animation</option>
-                <option value="illustration" data-i18n="opt_illustration">illustration</option>
-                <option value="poster & key visual design" data-i18n="opt_design">poster/key visual design</option>
-                <option value="music video" data-i18n="opt_mv">music video</option>
-                <option value="art & creative direction" data-i18n="opt_cd">art/creative direction</option>
-              </select>
-            </div>
-
-            <div class="field-row">
-              <label for="budget-tier" data-i18n="form_budget_label">estimated budget</label>
-              <select id="budget-tier" name="budget">
-                <option value="$5k – $15k">$5k – $15k / ¥30K - ¥100K</option>
-                <option value="$15k – $30k">$15k – $30k / ¥100K - ¥200K</option>
-                <option value="$30k – $60k">$30k – $60k / ¥200K - ¥400K</option>
-                <option value="$60k+">$60k+ / ¥400K+</option>
-              </select>
-            </div>
-
-            <div class="field-row">
-              <label for="target-timeline" data-i18n="form_time_label">target delivery</label>
-              <input id="target-timeline" name="timeline" type="text" data-i18n-placeholder="form_time_ph" placeholder="e.g. late q2 / 6 weeks" />
-            </div>
-
-            <div class="field-row">
-              <label for="project-notes" data-i18n="form_notes_label">brief &amp; references</label>
-              <textarea
-                id="project-notes"
-                name="notes"
-                rows="4"
-                required
-                data-i18n-placeholder="form_notes_ph"
-                placeholder="please share your project details, runtime, aspect ratios, deliverables or visual references..."
-              ></textarea>
-            </div>
-
-            <button type="submit" class="submit-btn" data-i18n="form_submit">send brief</button>
-            <p id="brief-status" class="brief-status" role="status" aria-live="polite"></p>
-          </form>
-        </div>
-      </section>
     </div>
   </main>
 
