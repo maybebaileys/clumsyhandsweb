@@ -841,6 +841,12 @@ body[data-page] {
   }
 }
 
+@media (max-width: 767px) {
+  .about-marquee-track {
+    animation-duration: 40s;
+  }
+}
+
 .about-right-stream {
   min-width: 0;
   display: flex;
