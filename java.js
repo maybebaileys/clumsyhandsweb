@@ -17,7 +17,7 @@ const TRANSLATIONS = {
     projects_title: "selected work",
     modal_client_label: "client",
     modal_credits_label: "credits",
-    about_title: "all about clumsy hands...•o0Ö ",
+    about_title: "all about ...•o0Ö clumsy hands",
     about_bio:
       "🐛毳手 clumsy hands is a lil animated caterpillar created by a ‘gang’ of animation enthusiasts in China. We are trying to use animation as an original medium to reach further artistic possibilities. We make animation, illustration, moving images, and visual design, specialising in hand making process. ",
     meta_disc_label: "selected clients",
@@ -59,7 +59,7 @@ const TRANSLATIONS = {
     projects_title: "精选作品",
     modal_client_label: "客户",
     modal_credits_label: "制作名单",
-    about_title: "关于毳手的一切...•o0Ö ",
+    about_title: "关于 ...•o0Ö 毳手的一切",
     about_bio:
       "🐛毳手 clumsy hands 是一个由多位动画影展与广告节奖入围作者组成的独立创意工作室。我们通过动画为原点，不拘泥于作品形式和内容，致力于提供更多的创作可能性。我们提供包括但不限于以下视觉服务：逐帧二维动画、动态图形设计、插画设计、美术指导、创意指导、动画广告片、动画MV等等不同媒介的创意视觉全案设计。",
     meta_disc_label: "合作品牌",
@@ -778,7 +778,7 @@ const PROJECTS = [
     ]
   },
   {
-    id: "giada-flower on the rock",
+    id: "giadaflowerontherock",
     title: { en: "GIADA Flower on the Rock Season 8", zh: "GIADA 岩中花述第八季" },
     client: {
       name: { en: "GIADA", zh: "GIADA" },
@@ -982,7 +982,7 @@ const PROJECTS = [
     thumb: `${ROOT}assets/tencentwlf01.gif`,
     description: {
       en: "Animated explainer video for Tencent Tech for Good's 'Wildlife Friends Program', uses accessible motion graphics to visualize complex field monitoring data, making the scientific methods behind wildlife conservation easier for the public to understand.",
-      zh: "为腾讯技术公益扶持项目‘野朋友计划’制作的宣传片，用简单易懂的图形运动可视化枯燥的市局检测，让公众更容易理解野生动物保护的科学方法。。"
+      zh: "为腾讯技术公益扶持项目‘野朋友计划’制作的宣传片，用简单易懂的图形运动可视化枯燥的数据检测，让公众更容易理解野生动物保护的科学方法。"
     },
     credits: [
       {
@@ -1021,7 +1021,7 @@ const PROJECTS = [
       name: { en: "Tencent Tech for Good", zh: "腾讯技术公益" },
       url: "https://techforgood.qq.com/"
     },
-    cardSub: { en: "Brand Indentity, Art Direction, Motion Graphics", zh: "品牌形象，美术指导，MG动画" },
+    cardSub: { en: "Brand Identity, Art Direction, Motion Graphics", zh: "品牌形象，美术指导，MG动画" },
     year: "2024",
     ratioClass: "ratio-16-9",
     thumb: `${ROOT}assets/tencenttfg01.gif`,
@@ -1061,6 +1061,51 @@ const PROJECTS = [
         layout: "pair",
         kind: "image",
         src: `${ROOT}assets/tencenttfg06.jpg`
+      }
+    ]
+  },
+  {
+    id: "tencentpitch",
+    title: { en: "Tencent Tech for good Pitch Plan", zh: "腾讯技术公益创投计划品牌视频" },
+    client: {
+      name: { en: "Tencent Tech for Good", zh: "腾讯技术公益" },
+      url: "https://techforgood.qq.com/"
+    },
+    cardSub: { en: "Brand Identity, Art Direction, Motion Graphics", zh: "品牌形象，美术指导，MG动画" },
+    year: "2024",
+    ratioClass: "ratio-16-9",
+    thumb: `${ROOT}assets/tencentpitchthumb.gif`,
+    description: {
+      en: "A brand animation for Tencent Tech for Good's Pitch Plan, in art direction, we sought to combine digital noises with a collage visual movement, while incorporating hand-drawn elements to add a touch of playfulness to the individual project’s functional components.",
+      zh: "为腾讯技术公益创投计划创作的品牌动画，我们尝试在美术设计中将数码颗粒效果与拼贴效果进行结合，同时加入手绘元素为项目功能性部分增添趣味。"
+    },
+    credits: [
+      {
+        name: { en: "Production: ZAN! | Direction: Zijun Chen(ZAN!) | Art Direction: Yujie Xu, Onon Li(clumsy hands) | Animation: TT Tang, Yujie Xu, Onon Li(clumsy hands) | Editing & SFX: Zicong(ZAN!) | Sound Mix: Bowei Huang(ZAN!)", zh: "制作：赞制作 | 导演：陈子君(赞制作) | 美术指导：yujie、onon(毳手 clumsy hands) | 动画：毳手 clumsy hands | 剪辑与音效：梓聪(赞制作) | 混音：黄柏玮（赞制作）" },
+      }
+    ],
+    media: [
+      {
+        layout: "single",
+        kind: "video",
+        videoType: "vimeo",
+        videoId: "1238818380",
+        poster: `${ROOT}assets/tencentpitchplan0.jpg`  
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/tencentpitchplan1.jpg`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/tencentpitchplan2.jpg`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/tencentpitchplan3.jpg`
       }
     ]
   },
@@ -1175,48 +1220,6 @@ const PROJECTS = [
     ]
   },
   {
-    id: "GIADA04",
-    title: { en: "GIADA Mother's Day 2025", zh: "GIADA 2025 母亲节动态插画" },
-    client: {
-      name: { en: "GIADA", zh: "GIADA" },
-      url: "https://www.giada.com/"
-    },
-    cardSub: { en: "Illustration, 2D animation", zh: "插画，二维动画" },
-    year: "2025",
-    ratioClass: "ratio-16-9",
-    thumb: `${ROOT}assets/giadamotherthumb.gif`,
-    description: {
-      en: "Animated illustrations for GIADA's Mother's Day Campaign.",
-      zh: "为GIADA母亲节特辑创作的动态插画"
-    },
-    credits: [
-      {
-        name: { en: "Production: clumsy hands | Illustration: Yujie Xu, Onon Li | Animation: clumsy hands", zh: "制作：毳手 clumsy hands | 插画：yujie, Onon | 动画：毳手clumsy hands" },
-      }
-    ],
-    media: [
-      {
-        layout: "single",
-        kind: "video",
-        videoType: "vimeo",
-        autoplay: true,
-        loop: true,
-        background: true,
-        videoId: "1238808820"
-      },
-      {
-        layout: "single",
-        kind: "image",
-        src: `${ROOT}assets/giadamother1.jpg`
-      },
-      {
-        layout: "single",
-        kind: "image",
-        src: `${ROOT}assets/giadamother2.jpg`
-      }
-    ]
-  },
-  {
     id: "GIADA03",
     title: { en: "GIADA Christmas 2024", zh: "GIADA 2024 圣诞动态插画" },
     client: {
@@ -1228,7 +1231,7 @@ const PROJECTS = [
     ratioClass: "ratio-16-9",
     thumb: `${ROOT}assets/giadachritmasthumb.jpg`,
     description: {
-      en: "Animated illustrations for GIADA's Chritmas collection.",
+      en: "Animated illustrations for GIADA's Christmas collection.",
       zh: "为GIADA秋冬系列创作的圣诞动态插画"
     },
     credits: [
@@ -1311,7 +1314,58 @@ const PROJECTS = [
       }
     ]
   },
-  
+  {
+    id: "GIADA04",
+    title: { en: "GIADA Mother's Day 2025", zh: "GIADA 2025 母亲节动态插画" },
+    client: {
+      name: { en: "GIADA", zh: "GIADA" },
+      url: "https://www.giada.com/"
+    },
+    cardSub: { en: "Illustration, 2D animation", zh: "插画，二维动画" },
+    year: "2025",
+    ratioClass: "ratio-16-9",
+    thumb: `${ROOT}assets/giadamotherthumb.gif`,
+    description: {
+      en: "Animated illustrations for GIADA's Mother's Day Campaign.",
+      zh: "为GIADA母亲节特辑创作的动态插画"
+    },
+    credits: [
+      {
+        name: { en: "Production: clumsy hands | Illustration: Yujie Xu, Onon Li | Animation: clumsy hands", zh: "制作：毳手 clumsy hands | 插画：yujie, Onon | 动画：毳手clumsy hands" },
+      }
+    ],
+    media: [
+     {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/giadamother001.jpg`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/giadamother002.jpg`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/giadamother1.jpg`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/giadamother2.jpg`
+      },
+     {
+        layout: "single",
+        kind: "video",
+        videoType: "vimeo",
+        autoplay: true,
+        loop: true,
+        background: true,
+        videoId: "1238808820"
+      }
+    ]
+  },
   {
     id: "blackdogpub",
     title: { en: "Black Dog Pub Identity", zh: "黑狗酒馆品牌视频" },
@@ -1325,7 +1379,7 @@ const PROJECTS = [
     thumb: `${ROOT}assets/blackdog1.gif`,
     description: {
       en: "We created a brand animation for the Black Dog Pub—a local tavern in Fort Wayne, Indiana, with a 20-year history. The animation weaves together the pub’s distinctive, traditional Scottish-style decor, its signature ‘Black dog’ mascot, and its featured food and drink offerings, all coming together to capture the wonderful atmosphere found within the establishment.",
-      zh: "为美国印第安纳州韦恩堡的拥有20年历史的本地酒馆Black Dog Pub制作的品牌动画，我们将品牌独特的传统苏格兰风格装潢、品牌IP黑狗以及主打餐饮搭配在一起，组合成了一个集合品牌动画，来呈现店内的美妙氛围。"
+      zh: "为美国印第安纳州韦恩堡的拥有20年历史的本地酒馆Black Dog Pub制作的品牌动画，我们将品牌独特的传统苏格兰风格装潢、品牌IP黑狗以及主打餐饮搭配在一起，组合成了品牌动画，来呈现店内的美妙氛围。"
     },
     credits: [
       {

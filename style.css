@@ -449,6 +449,11 @@ body[data-page] {
     height: 100%;
     object-fit: cover;
   }
+
+  .card-sub {
+    font-size: 0.58rem;
+    line-height: 1.25;
+  }
 }
 
 .project-card:hover .thumb-frame img {
@@ -895,7 +900,7 @@ body[data-page] {
 .about-col h1,
 .brief-col h2 {
   margin: 0 0 14px;
-  font-size: 1.8rem;
+  font-size: 2rem;
   font-weight: 500;
   letter-spacing: -0.02em;
 }
