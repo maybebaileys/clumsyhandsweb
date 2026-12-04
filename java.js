@@ -19,9 +19,9 @@ const TRANSLATIONS = {
     modal_credits_label: "credits",
     about_title: "all about clumsy hands...•o0Ö ",
     about_bio:
-      "🐛毳手 clumsy hands is a lil animated caterpillar created by a gang of animation enthusiasts in China. We are trying to use animation as an original medium to reach further artistic possibilities. We make animation, illustration, moving images, and visual design, specialising in hand making process. ",
+      "🐛毳手 clumsy hands is a lil animated caterpillar created by a ‘gang’ of animation enthusiasts in China. We are trying to use animation as an original medium to reach further artistic possibilities. We make animation, illustration, moving images, and visual design, specialising in hand making process. ",
     meta_disc_label: "selected clients",
-    meta_disc_val: "GIADA, Tentent, SHANGXIA, Short Sentence, OSUGA",
+    meta_disc_val: "GIADA, Tencent, SHANGXIA, Short Sentence, OSUGA",
     meta_social_label: "connect",
     meta_inquiries_label: "say hello",
     meta_location_label: "location",
@@ -714,7 +714,7 @@ const PROJECTS = [
       name: { en: "GIADA", zh: "GIADA" },
       url: "https://www.giada.com/"
     },
-    cardSub: { en: "Campaign, Direction, Art Direction, 2D animation", zh: "动画导演，美术指导，二维动画" },
+    cardSub: { en: "Campaign, Direction, Art Direction, 2D animation, Illustration", zh: "动画导演，美术指导，二维动画，插画" },
     year: "2026",
     ratioClass: "ratio-16-9",
     thumb: `${ROOT}assets/giadahorsethumb.gif`,
@@ -724,7 +724,7 @@ const PROJECTS = [
     },
     credits: [
       {
-        name: { en: "Creative: GIADA team | Direction & Production: clumsy hands | Art Direction: Onon Li | Animation & Illustration: Onon Li, Yujie Xu | Music & SFX: maybebaileys ", zh: "创意：GIADA团队 | 导演与制作：毳手clumsy hands | 艺术指导：Onon | 动画与插画：Onon, yujie | 音乐与音效：maybebaileys " },
+        name: { en: "Creative: GIADA team | Direction & Production: clumsy hands | Art Direction: Onon Li | Animation & Illustration: Onon Li, Yujie Xu | Music & SFX: maybebaileys ", zh: "创意：GIADA团队 | 导演与制作：毳手clumsy hands | 美术指导：Onon | 动画与插画：Onon, yujie | 音乐与音效：maybebaileys" },
       }
     ],
     media: [
@@ -784,7 +784,7 @@ const PROJECTS = [
       name: { en: "GIADA", zh: "GIADA" },
       url: "https://www.giada.com/"
     },
-    cardSub: { en: "Key Visual Design, Art Direction, Creative Direction, Photography", zh: "主视觉设计，美术指导，创意指导，摄影" },
+    cardSub: { en: "Campaign, Key Visual Design, Art Direction, Creative Direction, Photography", zh: "主视觉设计，美术指导，创意指导，摄影" },
     year: "2025",
     ratioClass: "ratio-3-4",
     thumb: `${ROOT}assets/flowerontherockthumb.png`,
@@ -857,7 +857,7 @@ const PROJECTS = [
       name: { en: "Short Sentence", zh: "短句" },
       url: "https://shortsentence.com"
     },
-    cardSub: { en: "Campaign, Direction, Art Direction, Creative Direction, 2d animation", zh: "动画导演，美术指导，创意指导，二维动画" },
+    cardSub: { en: "Campaign, Direction, Art Direction, Creative Direction, 2D animation, Illustration", zh: "动画导演，美术指导，创意指导，二维动画，插画" },
     year: "2022",
     ratioClass: "ratio-16-9",
     thumb: `${ROOT}assets/shortsentencegif2.gif`,
@@ -867,7 +867,7 @@ const PROJECTS = [
     },
     credits: [
       {
-        name: { en: "Production: clumsy hands | Creative Direction: Onon Li, Yujie Xu | Art Direction: Yujie Xu | Animation: Onon Li, Yujie Xu", zh: "制作：毳手 clumsy hands | 创意指导：Onon | 美术指导：yujie | 动画：Onon, yujie" },
+        name: { en: "Production: clumsy hands | Creative Direction: Onon Li, Yujie Xu | Art Direction: Yujie Xu | Animation: Onon Li, Yujie Xu", zh: "制作：毳手 clumsy hands | 创意指导：Onon | 美术指导：yujie | 动画：Onon, yujie | 音乐与音效：maybebaileys" },
       }
     ],
     media: [
@@ -1131,7 +1131,7 @@ const PROJECTS = [
       name: { en: "SHANGXIA", zh: "上下" },
       url: "https://www.shangxia.com/"
     },
-    cardSub: { en: "2D animation", zh: "二维动画" },
+    cardSub: { en: "Campaign, 2D animation", zh: "二维动画" },
     year: "2024",
     ratioClass: "ratio-16-9",
     thumb: `${ROOT}assets/shangxiathumb.gif`,
