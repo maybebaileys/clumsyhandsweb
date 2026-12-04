@@ -284,19 +284,6 @@ body[data-page="home"] .site-nav {
   pointer-events: none;
 }
 
-.trailer-overlay {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: flex-start;
-  padding: clamp(24px, 5vw, 52px) clamp(20px, 4vw, 48px);
-  padding-bottom: max(28px, env(safe-area-inset-bottom));
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent 45%);
-  color: #ffffff;
-}
-
 @keyframes trailer-ease-in {
   from {
     opacity: 0;
@@ -345,28 +332,6 @@ body[data-page] {
   .container {
     padding: 84px 20px 64px;
   }
-}
-
-.section-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 20px;
-  margin-bottom: 32px;
-}
-
-.section-head h1 {
-  margin: 0;
-  font-size: clamp(1rem, 2vw, 1.2rem);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-
-.section-head p {
-  margin: 0;
-  color: var(--muted);
-    font-size: 0.98rem;
 }
 
 /* 2. work Grid (Straight-Edged Varied Ratios) */
@@ -801,6 +766,7 @@ body[data-page] {
   overflow-y: hidden;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
+  touch-action: pan-y;
   cursor: grab;
 }
 
@@ -840,6 +806,12 @@ body[data-page] {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .about-marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+}
+
 .about-right-stream {
   min-width: 0;
   display: flex;
@@ -867,20 +839,20 @@ body[data-page] {
   object-fit: cover;
 }
 
-.about-below-fold {
-  display: flex;
-  flex-direction: column;
-  padding: 28px 20px 96px;
-}
-
 .brief-col.brief-reveal {
   min-width: 0;
-  width: 100%;
+  width: calc(100% - 40px);
   max-width: 540px;
   margin: 0 auto;
   opacity: 0;
   transition: opacity 750ms ease;
   will-change: opacity;
+}
+
+@media (min-width: 960px) and (orientation: landscape) {
+  .brief-col.brief-reveal {
+    width: calc(100% - 96px);
+  }
 }
 
 .brief-col.brief-reveal.is-visible {
@@ -926,7 +898,7 @@ body[data-page] {
 
 .about-col h1,
 .brief-col h2 {
-  margin: 0 0 14px;
+  margin: 0 0 24px;
   font-size: 2rem;
   font-weight: 500;
   letter-spacing: -0.02em;
@@ -975,8 +947,8 @@ body[data-page] {
 .brief-form {
   display: grid;
   gap: 10px;
+  margin: 10px 0;
   background: var(--surface);
-  border: 0px solid var(--line);
   border-radius: var(--radius-window);
   padding: 0px;
 }
@@ -1098,11 +1070,6 @@ body[data-page] {
     transform: none;
     transition: none;
     will-change: auto;
-  }
-
-  .big-down-arrow,
-  .scroll-arrow-big {
-    animation: none;
   }
 }
 

@@ -396,15 +396,22 @@ function updateModalHeader(project) {
   renderCreditsBlock(project);
 }
 
-function startRollingMedia(row) {
+function startRollingMedia(row, loop = false) {
   let direction = 1;
   let isPaused = false;
   let isPointerOver = false;
   let hasFocus = false;
   let isDragging = false;
   let previousTime = 0;
+  let animatedScrollLeft = row.scrollLeft;
   let dragStartX = 0;
   let dragStartScrollLeft = 0;
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+  const loopGroup = loop && !reduceMotion
+    ? row.querySelector(".about-marquee-group")
+    : null;
   const cursorDot = document.querySelector(".cursor-dot");
 
   row.tabIndex = 0;
@@ -413,7 +420,6 @@ function startRollingMedia(row) {
 
   row.addEventListener("pointerenter", () => {
     isPointerOver = true;
-    isPaused = true;
     if (cursorDot) cursorDot.style.opacity = "0";
   });
   row.addEventListener("pointerleave", () => {
@@ -427,10 +433,10 @@ function startRollingMedia(row) {
   });
   row.addEventListener("focusout", () => {
     hasFocus = false;
-    isPaused = isPointerOver || isDragging;
+    isPaused = isDragging;
   });
   row.addEventListener("pointerdown", (event) => {
-    if (event.pointerType === "touch" || event.button !== 0) return;
+    if (event.button !== 0) return;
     isDragging = true;
     isPaused = true;
     dragStartX = event.clientX;
@@ -442,13 +448,23 @@ function startRollingMedia(row) {
   });
   row.addEventListener("pointermove", (event) => {
     if (!isDragging) return;
-    row.scrollLeft = dragStartScrollLeft - (event.clientX - dragStartX);
+    const scrollLeft = dragStartScrollLeft - (event.clientX - dragStartX);
+    if (loopGroup) {
+      const loopWidth = loopGroup.getBoundingClientRect().width;
+      animatedScrollLeft = loopWidth
+        ? ((scrollLeft % loopWidth) + loopWidth) % loopWidth
+        : scrollLeft;
+      row.scrollLeft = animatedScrollLeft;
+    } else {
+      row.scrollLeft = scrollLeft;
+      animatedScrollLeft = row.scrollLeft;
+    }
   });
 
   const finishDragging = (event) => {
     if (!isDragging) return;
     isDragging = false;
-    isPaused = isPointerOver || hasFocus;
+    isPaused = hasFocus;
     row.classList.remove("is-dragging");
     if (row.hasPointerCapture(event.pointerId)) {
       row.releasePointerCapture(event.pointerId);
@@ -458,7 +474,7 @@ function startRollingMedia(row) {
   row.addEventListener("pointerup", finishDragging);
   row.addEventListener("pointercancel", finishDragging);
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (reduceMotion) return;
 
   function roll(timestamp) {
     if (!row.isConnected) return;
@@ -467,16 +483,23 @@ function startRollingMedia(row) {
     previousTime = timestamp;
 
     const maxScroll = row.scrollWidth - row.clientWidth;
-    if (!isPaused && maxScroll > 0) {
-      row.scrollLeft += direction * elapsed * 0.025;
+    if (!isPaused && loopGroup) {
+      const loopWidth = loopGroup.getBoundingClientRect().width;
+      if (loopWidth > 0) {
+        animatedScrollLeft = (animatedScrollLeft + elapsed * 0.025) % loopWidth;
+        row.scrollLeft = animatedScrollLeft;
+      }
+    } else if (!isPaused && maxScroll > 0) {
+      animatedScrollLeft += direction * elapsed * 0.025;
 
-      if (row.scrollLeft >= maxScroll) {
-        row.scrollLeft = maxScroll;
+      if (animatedScrollLeft >= maxScroll) {
+        animatedScrollLeft = maxScroll;
         direction = -1;
-      } else if (row.scrollLeft <= 0) {
-        row.scrollLeft = 0;
+      } else if (animatedScrollLeft <= 0) {
+        animatedScrollLeft = 0;
         direction = 1;
       }
+      row.scrollLeft = animatedScrollLeft;
     }
 
     window.requestAnimationFrame(roll);
@@ -1570,6 +1593,6 @@ initTrailerCover();
 initBriefReveal();
 const aboutMediaRoll = document.querySelector(".about-marquee");
 if (aboutMediaRoll) {
-  startRollingMedia(aboutMediaRoll);
+  startRollingMedia(aboutMediaRoll, true);
 }
 applyLanguage();
