@@ -493,6 +493,9 @@ function openProject(project) {
   }
   const cursorDot = document.querySelector(".cursor-dot");
   if (cursorDot) modal.appendChild(cursorDot);
+  document.querySelectorAll(".cursor-tail-dot").forEach((tailDot) => {
+    modal.appendChild(tailDot);
+  });
 }
 
 function closeProject() {
@@ -513,6 +516,9 @@ function closeProject() {
     cursorDot.style.opacity = "1";
     document.body.appendChild(cursorDot);
   }
+  document.querySelectorAll(".cursor-tail-dot").forEach((tailDot) => {
+    document.body.appendChild(tailDot);
+  });
 }
 
 function renderProjects() {
@@ -1419,14 +1425,102 @@ function initGreenCursor() {
   dot.setAttribute("aria-hidden", "true");
   document.body.appendChild(dot);
 
+  const tailColors = ["#32d390", "#52eb5a", "#9eee96", "#dbffd7"];
+  const tail = Array.from({ length: 4 }, (_, index) => {
+    const tailDot = document.createElement("span");
+    tailDot.className = "cursor-tail-dot";
+    tailDot.setAttribute("aria-hidden", "true");
+    const size = 18 - index;
+    tailDot.style.position = "fixed";
+    tailDot.style.top = "0";
+    tailDot.style.left = "0";
+    tailDot.style.zIndex = "999";
+    tailDot.style.width = `${size}px`;
+    tailDot.style.height = `${size}px`;
+    tailDot.style.borderRadius = "50%";
+    tailDot.style.backgroundColor = tailColors[index % tailColors.length];
+    tailDot.style.opacity = "0";
+    tailDot.style.pointerEvents = "none";
+    tailDot.style.transition = "opacity 180ms ease-out";
+    tailDot.style.willChange = "transform, opacity";
+    document.body.appendChild(tailDot);
+    return { element: tailDot, x: 0, y: 0, size, opacity: 1 - index * 0.06 };
+  });
+
   const interactiveSelector =
     'a[href], button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), [role="button"]';
   const homeEnterSelector =
     document.body.dataset.page === "home" ? ".home-enter-link" : null;
   const radius = 7;
+  const tailSpacing = 8;
+  let pointerX = 0;
+  let pointerY = 0;
+  let hasPointer = false;
+  let animationFrame = null;
+  let hideTailTimeout = null;
+
+  function hideTail() {
+    hideTailTimeout = null;
+    tail.forEach((point) => {
+      point.element.style.opacity = "0";
+    });
+    if (animationFrame !== null) {
+      window.cancelAnimationFrame(animationFrame);
+      animationFrame = null;
+    }
+  }
+
+  function animateTail() {
+    let isMoving = false;
+    let previousX = pointerX;
+    let previousY = pointerY;
+
+    tail.forEach((point) => {
+      const dx = previousX - point.x;
+      const dy = previousY - point.y;
+      const distance = Math.hypot(dx, dy);
+
+      if (distance > 0.1) {
+        const targetX = previousX - (dx / distance) * tailSpacing;
+        const targetY = previousY - (dy / distance) * tailSpacing;
+        point.x += (targetX - point.x) * 0.3;
+        point.y += (targetY - point.y) * 0.3;
+        point.element.style.transform =
+          `translate3d(${point.x - point.size / 2}px, ${point.y - point.size / 2}px, 0)`;
+        if (Math.abs(targetX - point.x) > 0.1
+          || Math.abs(targetY - point.y) > 0.1) {
+          isMoving = true;
+        }
+      }
+
+      previousX = point.x;
+      previousY = point.y;
+    });
+
+    if (isMoving) {
+      animationFrame = window.requestAnimationFrame(animateTail);
+    } else {
+      animationFrame = null;
+    }
+  }
 
   window.addEventListener("pointermove", (event) => {
     if (event.pointerType === "touch") return;
+
+    const hasMoved = !hasPointer
+      || pointerX !== event.clientX
+      || pointerY !== event.clientY;
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (!hasPointer) {
+      tail.forEach((point) => {
+        point.x = pointerX;
+        point.y = pointerY;
+        point.element.style.transform =
+          `translate3d(${point.x - point.size / 2}px, ${point.y - point.size / 2}px, 0)`;
+      });
+      hasPointer = true;
+    }
 
     const target = event.target instanceof Element
       ? event.target.closest(interactiveSelector)
@@ -1438,10 +1532,28 @@ function initGreenCursor() {
     const x = Math.max(radius, Math.min(event.clientX, window.innerWidth - radius));
     const y = Math.max(radius, Math.min(event.clientY, window.innerHeight - radius));
     dot.style.transform = `translate3d(${x - radius}px, ${y - radius}px, 0)`;
+    if (hasMoved) {
+      if (hideTailTimeout !== null) {
+        window.clearTimeout(hideTailTimeout);
+      }
+      tail.forEach((point) => {
+        point.element.style.opacity = String(point.opacity);
+      });
+      hideTailTimeout = window.setTimeout(hideTail, 120);
+
+      if (animationFrame === null) {
+        animationFrame = window.requestAnimationFrame(animateTail);
+      }
+    }
   }, { passive: true });
 
   document.documentElement.addEventListener("mouseleave", () => {
     dot.style.opacity = "0";
+    if (hideTailTimeout !== null) {
+      window.clearTimeout(hideTailTimeout);
+      hideTailTimeout = null;
+    }
+    hideTail();
   });
 
   document.documentElement.addEventListener("mouseenter", () => {
