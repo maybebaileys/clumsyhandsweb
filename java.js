@@ -886,15 +886,15 @@ const PROJECTS = [
       {
         layout: "single",
         kind: "image",
-        src: `${ROOT}assets/osuga01.jpg`
+        src: `${ROOT}assets/osuga01.gif`
       },
       {
-        layout: "pair",
+        layout: "single",
         kind: "image",
         src: `${ROOT}assets/osuga02.jpg`
       },
       {
-        layout: "pair",
+        layout: "single",
         kind: "image",
         src: `${ROOT}assets/osuga04.jpg`
       },
@@ -939,17 +939,17 @@ const PROJECTS = [
         poster: `${ROOT}assets/tencentwlf02.jpg`
       },
       {
-        layout: "pair",
+        layout: "single",
         kind: "image",
         src: `${ROOT}assets/tencentwlf03.gif`
       },
       {
-        layout: "pair",
+        layout: "single",
         kind: "image",
         src: `${ROOT}assets/tencentwlf04.gif`
       },
       {
-        layout: "pair",
+        layout: "single",
         kind: "image",
         src: `${ROOT}assets/tencentwlf05.jpg`
       }
@@ -984,22 +984,22 @@ const PROJECTS = [
         poster: `${ROOT}assets/tencenttfg02.jpg`
       },
       {
-        layout: "pair",
+        layout: "single",
         kind: "image",
         src: `${ROOT}assets/tencenttfg03.jpg`
       },
       {
-        layout: "pair",
+        layout: "single",
         kind: "image",
         src: `${ROOT}assets/tencenttfg04.jpg`
       },
       {
-        layout: "pair",
+        layout: "single",
         kind: "image",
         src: `${ROOT}assets/tencenttfg05.jpg`
       },
       {
-        layout: "pair",
+        layout: "single",
         kind: "image",
         src: `${ROOT}assets/tencenttfg06.jpg`
       }
@@ -1170,7 +1170,7 @@ const PROJECTS = [
     cardSub: { en: "Illustration, 2D animation", zh: "插画，二维动画" },
     year: "2024",
     ratioClass: "ratio-16-9",
-    thumb: `${ROOT}assets/giadachritmasthumb.jpg`,
+    thumb: `${ROOT}assets/giadachritmasthumb.gif`,
     description: {
       en: "Animated illustrations for GIADA's Christmas collection.",
       zh: "为GIADA秋冬系列创作的圣诞动态插画"

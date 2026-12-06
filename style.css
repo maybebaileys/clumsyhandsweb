@@ -535,7 +535,7 @@ body[data-page] {
 
 .sheet-desc {
   margin: 0;
-    font-size: 0.98rem;
+    font-size: 0.78rem;
   line-height: 1.2;
   color: var(--muted);
 }
@@ -878,9 +878,10 @@ body[data-page] {
 
 .about-col h1 {
   margin: 0 0 24px;
-  font-size: 2rem;
+  font-size: clamp(1.05rem, 5vw, 2rem);
   font-weight: 500;
   letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
 .about-col p {
@@ -888,6 +889,7 @@ body[data-page] {
     font-size: 0.98rem;
   line-height: 1.1;
   color: #222222;
+  text-align: justify;
 }
 
 .meta-list {
