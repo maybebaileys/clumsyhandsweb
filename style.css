@@ -501,10 +501,11 @@ body[data-page] {
   position: sticky;
   top: 0;
   z-index: 5;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 20px;
+  row-gap: 10px;
   padding: 18px 20px 16px;
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(6px);
@@ -513,11 +514,12 @@ body[data-page] {
 }
 
 .sheet-info {
-  flex: 1 1 auto;
-  max-width: 760px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  display: contents;
+}
+
+.sheet-block--desc,
+.sheet-meta-grid {
+  grid-column: 1 / -1;
 }
 
 .sheet-block {
@@ -538,11 +540,12 @@ body[data-page] {
     font-size: 0.78rem;
   line-height: 1.2;
   color: var(--muted);
+  text-align: justify;
 }
 
 .sheet-meta-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
   gap: 10px;
   padding-top: 8px;
   border-top: 1px solid var(--line);
@@ -591,6 +594,14 @@ body[data-page] {
   line-height: 1.45;
 }
 
+@media (max-width: 639px) {
+  .sheet-label,
+  .sheet-client,
+  .sheet-credits {
+    font-size: 0.7rem;
+  }
+}
+
 .sheet-credit-item {
   display: flex;
   flex-wrap: wrap;
@@ -606,6 +617,8 @@ body[data-page] {
 }
 
 .sheet-close {
+  grid-column: 2;
+  grid-row: 1;
   appearance: none;
   border: 0;
   background: transparent;

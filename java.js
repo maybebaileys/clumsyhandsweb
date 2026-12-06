@@ -914,7 +914,7 @@ const PROJECTS = [
     id: "TENCENT-02",
     title: { en: "Tencent Tech for Good - Wildlife Friends Program", zh: "腾讯技术公益‘野朋友计划’" },
     client: {
-      name: { en: "Tencent Tech for Good", zh: "腾讯技术公益" },
+      name: { en: "Tencent", zh: "腾讯" },
       url: "https://techforgood.qq.com/"
     },
     cardSub: { en: "Brand Identity, Direction, Art Direction, Motion Graphics", zh: "品牌形象，动画导演，美术指导，MG动画" },
@@ -959,7 +959,7 @@ const PROJECTS = [
     id: "Tencent-01",
     title: { en: "Tencent Tech for Good", zh: "腾讯技术公益品牌视频" },
     client: {
-      name: { en: "Tencent Tech for Good", zh: "腾讯技术公益" },
+      name: { en: "Tencent", zh: "腾讯" },
       url: "https://techforgood.qq.com/"
     },
     cardSub: { en: "Brand Identity, Art Direction, Motion Graphics", zh: "品牌形象，美术指导，MG动画" },
@@ -1007,9 +1007,9 @@ const PROJECTS = [
   },
   {
     id: "tencentpitch",
-    title: { en: "Tencent Tech for good Pitch Plan", zh: "腾讯技术公益创投计划品牌视频" },
+    title: { en: "Tencent Tech for Good Pitch Plan", zh: "腾讯技术公益创投计划品牌视频" },
     client: {
-      name: { en: "Tencent Tech for Good", zh: "腾讯技术公益" },
+      name: { en: "Tencent", zh: "腾讯" },
       url: "https://techforgood.qq.com/"
     },
     cardSub: { en: "Brand Identity, Art Direction, Motion Graphics", zh: "品牌形象，美术指导，MG动画" },
@@ -1139,22 +1139,22 @@ const PROJECTS = [
         poster: `${ROOT}assets/shangxia_01.jpg`
       },
       {
-        layout: "pair",
+        layout: "single",
         kind: "image",
         src: `${ROOT}assets/shangxia_00.jpg`
       },
       {
-        layout: "pair",
+        layout: "single",
         kind: "image",
         src: `${ROOT}assets/shangxia_03.jpg`
       },
       {
-        layout: "pair",
+        layout: "single",
         kind: "image",
         src: `${ROOT}assets/shangxia_02.jpg`
       },
       {
-        layout: "pair",
+        layout: "single",
         kind: "image",
         src: `${ROOT}assets/shangxia_04.png`
       }
