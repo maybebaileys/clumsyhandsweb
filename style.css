@@ -714,7 +714,7 @@ body[data-page] {
 }
 
 .media-row.is-two-col .media-item.is-video {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: var(--media-aspect-ratio, 4 / 3);
 }
 
 /* Center Play Button Overlay Before Playback */

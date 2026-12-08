@@ -184,6 +184,9 @@ function createMediaElement(entry, title) {
   }
 
   box.classList.add("is-video");
+  if (entry.aspectRatio) {
+    box.style.setProperty("--media-aspect-ratio", entry.aspectRatio);
+  }
 
   if (entry.poster) {
     const btn = document.createElement("button");
@@ -844,6 +847,20 @@ const PROJECTS = [
         layout: "single",
         kind: "image",
         src: `${ROOT}assets/shortsentencerabbit1.jpg`
+      },
+       {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/shortsentencerebts.gif`
+      },
+      {
+        layout: "pair",
+        videoType: "vimeo",
+        videoId: "1253623782",
+        aspectRatio: "3 / 5",
+        autoplay: true,
+        loop: true,
+        background: true
       },
         {
         layout: "pair",
