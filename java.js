@@ -8,7 +8,6 @@ const ROOT = document.body.dataset.root || "";
 const TRANSLATIONS = {
   en: {
     toggle_label: "中",
-    nav_home: "home",
     nav_work: "work",
     nav_about: "info",
     trailer_kicker: "a lil animated caterpillar 🐛 here's our latest reel",
@@ -28,7 +27,6 @@ const TRANSLATIONS = {
   },
   zh: {
     toggle_label: "EN",
-    nav_home: "首页",
     nav_work: "作品",
     nav_about: "关于",
     trailer_kicker: "一只动感毛毛虫 🐛 近期作品合集",

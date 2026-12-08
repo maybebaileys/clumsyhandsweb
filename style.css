@@ -217,18 +217,6 @@ body[data-page="home"] .site-nav {
   transition: background-color 180ms var(--ease), color 180ms var(--ease);
 }
 
-.nav-link--home {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.nav-home-icon {
-  display: block;
-  width: 16px;
-  height: 16px;
-}
-
 .nav-link:hover {
   background: transparent;
   color: rgb(83, 227, 95);
