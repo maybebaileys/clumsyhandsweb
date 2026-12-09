@@ -10,9 +10,6 @@ const TRANSLATIONS = {
     toggle_label: "中",
     nav_work: "work",
     nav_about: "info",
-    trailer_kicker: "a lil animated caterpillar 🐛 here's our latest reel",
-    trailer_enter: "enter →",
-    projects_title: "selected work",
     modal_client_label: "client",
     modal_credits_label: "credits",
     about_title: "all about ...•o0Ö clumsy hands",
@@ -29,9 +26,6 @@ const TRANSLATIONS = {
     toggle_label: "EN",
     nav_work: "作品",
     nav_about: "关于",
-    trailer_kicker: "一只动感毛毛虫 🐛 近期作品合集",
-    trailer_enter: "更多作品 →",
-    projects_title: "精选作品",
     modal_client_label: "客户",
     modal_credits_label: "制作名单",
     about_title: "关于 ...•o0Ö 毳手的一切",
@@ -617,7 +611,7 @@ const PROJECTS = [
       name: { en: "GIADA", zh: "GIADA" },
       url: "https://www.giada.com/"
     },
-    cardSub: { en: "Campaign, Direction, Art Direction, 2D animation, Illustration", zh: "动画导演，美术指导，二维动画，插画" },
+    cardSub: { en: "Campaign, Direction, Art Direction, 2D animation, Illustration", zh: "企划，导演，美术指导，二维动画，插画" },
     year: "2026",
     ratioClass: "ratio-16-9",
     thumb: `${ROOT}assets/giadahorsethumb.gif`,
@@ -712,7 +706,7 @@ const PROJECTS = [
       name: { en: "GIADA", zh: "GIADA" },
       url: "https://www.giada.com/"
     },
-    cardSub: { en: "Campaign, Key Visual Design, Art Direction, Creative Direction, Photography", zh: "主视觉设计，美术指导，创意指导，摄影" },
+    cardSub: { en: "Campaign, Key Visual Design, Art Direction, Creative Direction, Photography", zh: "企划，主视觉设计，美术指导，创意指导，摄影" },
     year: "2025",
     ratioClass: "ratio-3-4",
     thumb: `${ROOT}assets/flowerontherockthumb.png`,
@@ -795,7 +789,7 @@ const PROJECTS = [
       name: { en: "Short Sentence", zh: "短句" },
       url: "https://shortsentence.com"
     },
-    cardSub: { en: "Campaign, Direction, Art Direction, Creative Direction, 2D animation, Illustration", zh: "动画导演，美术指导，创意指导，二维动画，插画" },
+    cardSub: { en: "Campaign, Direction, Art Direction, Creative Direction, 2D animation, Illustration", zh: "企划，导演，美术指导，创意指导，二维动画，插画" },
     year: "2022",
     ratioClass: "ratio-16-9",
     thumb: `${ROOT}assets/shortsentencegif2.gif`,
@@ -883,7 +877,7 @@ const PROJECTS = [
     client: {
       name: { en: "OSUGA", zh: "大人糖" },
     },
-    cardSub: { en: "Direction, Art Direction, Product Animation, 2D animation", zh: "动画导演，美术指导，创意指导，产品动画，二维动画" },
+    cardSub: { en: "Direction, Art Direction, Product Animation, 2D animation", zh: "导演，美术指导，创意指导，产品动画，二维动画" },
     year: "2025",
     ratioClass: "ratio-4-3",
     thumb: `${ROOT}assets/osuga06.gif`,
@@ -938,7 +932,7 @@ const PROJECTS = [
       name: { en: "Tencent", zh: "腾讯" },
       url: "https://techforgood.qq.com/"
     },
-    cardSub: { en: "Brand Identity, Direction, Art Direction, Motion Graphics", zh: "品牌形象，动画导演，美术指导，MG动画" },
+    cardSub: { en: "Brand Identity, Direction, Art Direction, Motion Graphics", zh: "品牌形象，导演，美术指导，MG动画" },
     year: "2025",
     ratioClass: "ratio-16-9",
     thumb: `${ROOT}assets/tencentwlf01.gif`,
@@ -989,7 +983,7 @@ const PROJECTS = [
     thumb: `${ROOT}assets/tencenttfg01.gif`,
     description: {
       en: "A brand animation for Tencent Tech for Good, using playful collage animation to break the conventional framework of 'technical' explainers. The visual symbolism conveys the platform's positioning, exploration areas, and target audience in a more intuitive and relaxed manner.",
-      zh: "为腾讯技术公益创作的品牌动画，全片使用了趣味拼贴动画的方式来打破常规‘技术’类禅师动画的框架，图形符号化的视觉也更直观和轻松的向观众传达腾讯技术公益的平台定位、探索领域和服务对象是什么。"
+      zh: "为腾讯技术公益创作的品牌动画，全片使用了趣味拼贴动画的方式来打破常规‘技术’类阐释动画的框架，图形符号化的视觉也更直观和轻松的向观众传达腾讯技术公益的平台定位、探索领域和服务对象是什么。"
     },
     credits: [
       {
@@ -1133,12 +1127,12 @@ const PROJECTS = [
   },
   {
     id: "shangxia",
-    title: { en: "SHANGXIA 2024 CNY", zh: "上下龙年动画" },
+    title: { en: "SHANGXIA 2024 CNY", zh: "上下 2024 龙年动画" },
     client: {
       name: { en: "SHANGXIA", zh: "上下" },
       url: "https://www.shangxia.com/"
     },
-    cardSub: { en: "Campaign, 2D animation", zh: "二维动画" },
+    cardSub: { en: "Campaign, 2D animation", zh: "企划，创意指导，二维动画" },
     year: "2024",
     ratioClass: "ratio-16-9",
     thumb: `${ROOT}assets/shangxiathumb.gif`,
