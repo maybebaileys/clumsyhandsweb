@@ -879,10 +879,61 @@ body[data-page] {
 
 .about-col h1 {
   margin: 0 0 24px;
-  font-size: clamp(1.05rem, 5vw, 2rem);
+  font-size: clamp(1.05rem, 2.2vw, 2rem);
   font-weight: 500;
   letter-spacing: -0.02em;
+  line-height: 1.05;
+  white-space: normal;
+}
+
+.location-clock {
+  width: 100%;
+  margin: -8px 0 24px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.72rem;
+  line-height: 2.4;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.location-clock > span:first-child {
+  margin-right: auto;
+}
+
+.location-clock > span {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45em;
+}
+
+@media (min-width: 960px) and (orientation: landscape) and (max-width: 1100px) {
+  .about-col h1 {
+    font-size: 1.05rem;
+  }
+
+  .location-clock {
+    gap: 4px;
+    font-size: 0.48rem;
+    letter-spacing: 0;
+  }
+
+  .location-clock > span {
+    gap: 0.25em;
+  }
+}
+
+.location-clock time {
+  display: inline-block;
+  min-width: 6ch;
+  color: #2f6b3f;
 }
 
 .about-col p {

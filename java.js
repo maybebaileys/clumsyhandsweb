@@ -20,7 +20,7 @@ const TRANSLATIONS = {
     meta_social_label: "connect",
     meta_inquiries_label: "say hello",
     meta_location_label: "location",
-    meta_location_val: "worldwide fully remote production"
+    meta_location_val: "China + worldwide remote production"
   },
   zh: {
     toggle_label: "EN",
@@ -30,13 +30,13 @@ const TRANSLATIONS = {
     modal_credits_label: "制作名单",
     about_title: "关于 ...•o0Ö 毳手的一切",
     about_bio:
-      "<p>🐛毳手 clumsy hands 是一个独立动画与创意工作室（也是一只动感毛毛虫...•o0Ö，由多位动画影展与广告节奖入围作者创立而成。</p><p>我们专注于以高质感插画为核心的影像与视觉，偏爱有触感的二维动画与实验性的手工表达。</p><p>从概念美术指导到最终的手绘逐帧创作，为不同的全球品牌和创意机构提供完整的全流程制作服务。</p>",
+      "<p>🐛毳手 clumsy hands 是一个独立动画与创意工作室（也是一只动感毛毛虫...•o0Ö，由多位动画影展与广告节奖入围作者创立而成。</p><p>我们专注于以高质感插画为核心的影像与视觉，偏爱有触感的二维动画与实验性的手工表达。</p><p>从概念美术指导到最终的手绘逐帧创作，为不同品牌和创意机构提供完整的全流程制作服务。</p>",
     meta_disc_label: "合作品牌",
     meta_disc_val: "GIADA, 腾讯, 上下, 短句, 大人糖",
     meta_social_label: "关注我们",
     meta_inquiries_label: "打个招呼",
     meta_location_label: "工作模式",
-    meta_location_val: "全球远程协作"
+    meta_location_val: "中国 + 全球远程制作"
   }
 };
 
@@ -57,6 +57,46 @@ function getLocalizedText(value, lang = currentLang) {
   if (!value) return "";
   if (typeof value === "string") return value;
   return value[lang] || value.en || value.zh || "";
+}
+
+const LOCATION_CLOCK_FORMATTERS = {
+  cst: new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Shanghai",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23"
+  }),
+  est: new Intl.DateTimeFormat("en-GB", {
+    timeZone: "America/Panama",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23"
+  })
+};
+
+function updateLocationClock() {
+  const clock = document.querySelector("[data-location-clock]");
+  if (!clock) return;
+
+  const now = new Date();
+  clock.querySelectorAll("[data-clock-zone='cst']").forEach((element) => {
+    element.textContent = LOCATION_CLOCK_FORMATTERS.cst.format(now);
+  });
+  clock.querySelectorAll("[data-clock-zone='est']").forEach((element) => {
+    element.textContent = LOCATION_CLOCK_FORMATTERS.est.format(now);
+  });
+  clock.querySelectorAll("time").forEach((element) => {
+    element.dateTime = now.toISOString();
+  });
+}
+
+function initLocationClock() {
+  if (!document.querySelector("[data-location-clock]")) return;
+
+  updateLocationClock();
+  window.setInterval(updateLocationClock, 1000);
 }
 
 function isSafeUrl(url) {
@@ -1582,4 +1622,5 @@ const aboutMediaRoll = document.querySelector(".about-marquee");
 if (aboutMediaRoll) {
   startRollingMedia(aboutMediaRoll, true);
 }
+initLocationClock();
 applyLanguage();
