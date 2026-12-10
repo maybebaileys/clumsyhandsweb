@@ -14,7 +14,7 @@ const TRANSLATIONS = {
     modal_credits_label: "credits",
     about_title: "all about ...•o0Ö clumsy hands",
     about_bio:
-      "<p>🐛毳手 clumsy hands is an animation & creative studio (also a lil animated caterpillar...•o0Ö) created by group of independent animation directors in China.</p><p>We make illustration-led films and visual campaigns using tactile 2D animation and experimental, handcrafted techniques.</p><p>Working with brands and agencies around the world, we handle everything from early art direction to the final handcrafted frames.</p>",
+      "<p>🐛毳手 clumsy hands is an animation & creative studio (also a lil animated caterpillar...•o0Ö) created by a group of independent animation directors in China.</p><p>We make illustration-led films and visual campaigns using tactile 2D animation and experimental, handcrafted techniques.</p><p>Working with brands and agencies around the world, we handle everything from early art direction to the final handcrafted frames.</p>",
     meta_disc_label: "selected clients",
     meta_disc_val: "GIADA, Tencent, SHANGXIA, Short Sentence, OSUGA",
     meta_social_label: "connect",
