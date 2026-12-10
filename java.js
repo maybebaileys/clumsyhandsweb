@@ -14,7 +14,7 @@ const TRANSLATIONS = {
     modal_credits_label: "credits",
     about_title: "all about ...•o0Ö clumsy hands",
     about_bio:
-      "<p>🐛毳手 clumsy hands is full-service animation & creative studio (also a lil animated caterpillar...•o0Ö) created by a ‘gang’ of animation enthusiasts in China.</p><p>We make illustration-led films and visual campaigns using tactile 2D animation and experimental, handcrafted techniques.</p><p>Working with brands, agencies, and cultural organizations around the world, we handle everything from early art direction to the final handcrafted frames.</p>",
+      "<p>🐛毳手 clumsy hands is an animation & creative studio (also a lil animated caterpillar...•o0Ö) created by a ‘gang’ of animation enthusiasts in China.</p><p>We make illustration-led films and visual campaigns using tactile 2D animation and experimental, handcrafted techniques.</p><p>Working with brands and agencies around the world, we handle everything from early art direction to the final handcrafted frames.</p>",
     meta_disc_label: "selected clients",
     meta_disc_val: "GIADA, Tencent, SHANGXIA, Short Sentence, OSUGA",
     meta_social_label: "connect",
@@ -30,7 +30,7 @@ const TRANSLATIONS = {
     modal_credits_label: "制作名单",
     about_title: "关于 ...•o0Ö 毳手的一切",
     about_bio:
-      "<p>🐛毳手 clumsy hands 是一个全流程独立动画与创意工作室（也是一只动感毛毛虫...•o0Ö），由多位动画影展与广告节奖入围作者创立而成。</p><p>我们专注于以高质感插画为核心的影像与视觉，偏爱有触感的二维动画与实验性的手工表达。</p><p>从概念美术指导到最终的手绘逐帧创作，为全球品牌、创意机构和文化组织提供完整的全流程制作服务。</p>",
+      "<p>🐛毳手 clumsy hands 是一个独立动画与创意工作室（也是一只动感毛毛虫...•o0Ö），由多位动画影展与广告节奖入围作者创立而成。</p><p>我们专注于以高质感插画为核心的影像与视觉，偏爱有触感的二维动画与实验性的手工表达。</p><p>从概念美术指导到最终的手绘逐帧创作，为不同的全球品牌和创意机构提供完整的全流程制作服务。</p>",
     meta_disc_label: "合作品牌",
     meta_disc_val: "GIADA, 腾讯, 上下, 短句, 大人糖",
     meta_social_label: "关注我们",
