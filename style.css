@@ -877,13 +877,20 @@ body[data-page] {
   }
 }
 
+@media (min-width: 960px) and (max-width: 1919px) and (orientation: landscape) {
+  .about-layout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
 .about-col h1 {
   margin: 0 0 24px;
-  font-size: clamp(1.05rem, 2.2vw, 2rem);
+  font-size: clamp(1.5rem, 2vw, 2rem);
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.05;
-  white-space: normal;
+  text-align: center;
+  white-space: nowrap;
 }
 
 .location-clock {
@@ -914,9 +921,9 @@ body[data-page] {
   gap: 0.45em;
 }
 
-@media (min-width: 960px) and (orientation: landscape) and (max-width: 1100px) {
-  .about-col h1 {
-    font-size: 1.05rem;
+@media (min-width: 960px) and (orientation: landscape) and (max-width: 1199px) {
+  .about-col {
+    padding-inline: 24px;
   }
 
   .location-clock {
