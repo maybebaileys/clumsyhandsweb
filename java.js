@@ -649,7 +649,7 @@ if (modal) {
 
 const PROJECTS = [
   {
-    id: "giada-cny-2026",
+    id: "01",
     title: { en: "GIADA CNY 2026", zh: "GIADA 2026 马年动画" },
     client: {
       name: { en: "GIADA", zh: "GIADA" },
@@ -665,7 +665,7 @@ const PROJECTS = [
     },
     credits: [
       {
-        name: { en: "Creative: GIADA team | Direction & Production: clumsy hands | Art Direction: Onon Li | Animation & Illustration: Onon Li, Yujie Xu | Music & SFX: maybebaileys ", zh: "创意：GIADA团队 | 导演与制作：毳手clumsy hands | 美术指导：Onon | 动画与插画：Onon, yujie | 音乐与音效：maybebaileys" },
+        name: { en: "Creative: GIADA team | Direction & Production: clumsy hands | Art Direction: Onon Li | Animation & Illustration: clumsy hands | Music & SFX: maybebaileys ", zh: "创意：GIADA团队 | 制作：毳手 clumsy hands | 美术指导：Onon | 动画与插画：毳手 clumsy hands | 音乐与音效：maybebaileys" },
       }
     ],
     media: [
@@ -744,7 +744,7 @@ const PROJECTS = [
     ]
   },
   {
-    id: "giadaflowerontherock",
+    id: "02",
     title: { en: "GIADA Flower on the Rock Season 8", zh: "GIADA 岩中花述第八季" },
     client: {
       name: { en: "GIADA", zh: "GIADA" },
@@ -760,7 +760,7 @@ const PROJECTS = [
     },
     credits: [
       {
-        name: { en: "Production: clumsy hands | Art Direction & Lumen Printing: Onon Li | Creative Direction & Post-Production: Yujie Xu", zh: "制作：毳手 clumsy hands | 美术指导与流明摄影：Onon | 创意指导与后期制作：yujie" },
+        name: { en: "Production: clumsy hands | Art Direction & Lumen Printing Artist: Onon Li | Creative Direction & Post-Production: Yujie Xu", zh: "制作：毳手 clumsy hands | 美术指导与流明摄影艺术：Onon | 创意指导与后期制作：yujie" },
       }
     ],
     media: [
@@ -827,7 +827,7 @@ const PROJECTS = [
     ]
   },
   {
-    id: "short-sentence01",
+    id: "03",
     title: { en: "Short Sentence CNY 2023", zh: "短句 2023 兔年动画" },
     client: {
       name: { en: "Short Sentence", zh: "短句" },
@@ -843,7 +843,7 @@ const PROJECTS = [
     },
     credits: [
       {
-        name: { en: "Production: clumsy hands | Creative Direction: Onon Li, Yujie Xu | Art Direction: Yujie Xu | Animation: Onon Li, Yujie Xu", zh: "制作：毳手 clumsy hands | 创意指导：Onon | 美术指导：yujie | 动画：Onon, yujie | 音乐与音效：maybebaileys" },
+        name: { en: "Production: clumsy hands | Creative Direction: Onon Li, Yujie Xu | Art Direction: Yujie Xu | Animation: clumsy hands", zh: "制作：毳手 clumsy hands | 创意指导：Onon | 美术指导：yujie | 动画：毳手 clumsy hands | 音乐与音效：maybebaileys" },
       }
     ],
     media: [
@@ -916,7 +916,51 @@ const PROJECTS = [
     ]
   },
   {
-    id: "OSUGA25",
+    id: "04",
+    title: { en: "Enlightenment Films Identity", zh: "初晓照夜白影业品牌视频" },
+    client: {
+      name: { en: "Enlightenment Films", zh: "初晓照夜白影业" },
+    },
+    cardSub: { en: "Direction, Art Direction, Creative Direction, Brand Identity, 2D animation", zh: "导演，美术指导，创意指导，品牌动画，二维动画" },
+    year: "2024",
+    ratioClass: "ratio-4-3",
+    thumb: `${ROOT}assets/EF-logo.gif`,
+    description: {
+      en: "A brand animation created for Enlightenment Films Pictures. We produced this handcrafted film using the technique of 'lumen printing' (light-based photography). The interplay of light and shadow shapes the entire visual landscape—much like a solitary, glowing screen in a darkened cinema, transporting us into another time and space.",
+      zh: "为初晓照夜白影业制作的品牌视频。为初晓照夜白影业制作的品牌视频。我们使用流明摄影（无相机摄影）的技术制作了这部手工影像。光与影的交汇形成了全部的画面，如同黑暗的影院里唯一发着光的荧幕，带我们走进另一个时空。"
+    },
+    credits: [
+      {
+        name: { en: "Production: clumsy hands | Lumen Printing Artist: Onon Li | Animation: clumsy hands | Music & SFX: Enlightenment Films, Sijia Luo", zh: "制作：毳手 clumsy hands | 流明摄影艺术：onon | 动画：毳手 clumsy hands | 音乐与音效：初晓照夜白影业团队，罗丝佳" },
+      }
+    ],
+    media: [
+      {
+        layout: "single",
+        kind: "video",
+        videoType: "vimeo",
+        videoId: "1256185205",
+        poster: `${ROOT}assets/EF03.jpg`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/EF01.gif`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/EF02.gif`
+      },
+      {
+        layout: "pair",
+        kind: "image",
+        src: `${ROOT}assets/EF-process.jpg`
+      }
+    ]
+  },
+  {
+    id: "05",
     title: { en: "OSUGA Hangzhou Lab", zh: "大人糖杭州Lab品牌视频" },
     client: {
       name: { en: "OSUGA", zh: "大人糖" },
@@ -931,7 +975,7 @@ const PROJECTS = [
     },
     credits: [
       {
-        name: { en: "Production & Creative Direction: clumsy hands | Art Direction: Yujie Xu | Animation: Onon Li, Yujie Xu | Music & SFX: maybebaileys", zh: "制作与创意：毳手 clumsy hands | 美术指导：yujie | 动画：Onon, yujie | 音乐与音效：maybebaileys" },
+        name: { en: "Production & Creative Direction: clumsy hands | Art Direction: Yujie Xu | Animation: clumsy hands | Music & SFX: maybebaileys", zh: "制作与创意：毳手 clumsy hands | 美术指导：yujie | 动画：毳手 clumsy hands | 音乐与音效：maybebaileys" },
       }
     ],
     media: [
@@ -970,52 +1014,7 @@ const PROJECTS = [
     ]
   },
   {
-    id: "TENCENT-02",
-    title: { en: "Tencent Tech for Good - Wildlife Friends Program", zh: "腾讯技术公益‘野朋友计划’" },
-    client: {
-      name: { en: "Tencent", zh: "腾讯" },
-      url: "https://techforgood.qq.com/"
-    },
-    cardSub: { en: "Brand Identity, Direction, Art Direction, Motion Graphics", zh: "品牌形象，导演，美术指导，MG动画" },
-    year: "2025",
-    ratioClass: "ratio-16-9",
-    thumb: `${ROOT}assets/tencentwlf01.gif`,
-    description: {
-      en: "Animated explainer video for Tencent Tech for Good's 'Wildlife Friends Program', uses accessible motion graphics to visualize complex field monitoring data, making the scientific methods behind wildlife conservation easier for the public to understand.",
-      zh: "为腾讯技术公益扶持项目‘野朋友计划’制作的宣传片，用简单易懂的图形运动可视化枯燥的数据检测，让公众更容易理解野生动物保护的科学方法。"
-    },
-    credits: [
-      {
-        name: { en: "Production: ZAN! | Direction: clumsy hands | Copywriter: Gou Ge(ZAN!) | Art Direction: Yujie Xu, Onon Li(clumsy hands) | Animation: Yujie Xu, Onon Li, TT Tang(clumsy hands) | Editing & SFX: Zicong(ZAN!)", zh: "制作：赞制作 | 导演：毳手 clumsy hands | 文案策划：狗哥(赞制作) | 美术指导：yujie、onon(毳手 clumsy hands) | 动画：yujie、onon、TT(毳手 clumsy hands) | 剪辑与音效：梓聪(赞制作)" },
-      }
-    ],
-    media: [
-      {
-        layout: "single",
-        kind: "video",
-        videoType: "vimeo",
-        videoId: "1238819313",
-        poster: `${ROOT}assets/tencentwlf02.jpg`
-      },
-      {
-        layout: "single",
-        kind: "image",
-        src: `${ROOT}assets/tencentwlf03.gif`
-      },
-      {
-        layout: "single",
-        kind: "image",
-        src: `${ROOT}assets/tencentwlf04.gif`
-      },
-      {
-        layout: "single",
-        kind: "image",
-        src: `${ROOT}assets/tencentwlf05.jpg`
-      }
-    ]
-  },
-  {
-    id: "Tencent-01",
+    id: "06",
     title: { en: "Tencent Tech for Good", zh: "腾讯技术公益品牌视频" },
     client: {
       name: { en: "Tencent", zh: "腾讯" },
@@ -1065,7 +1064,52 @@ const PROJECTS = [
     ]
   },
   {
-    id: "tencentpitch",
+    id: "07",
+    title: { en: "Tencent Tech for Good - Wildlife Friends Program", zh: "腾讯技术公益‘野朋友计划’" },
+    client: {
+      name: { en: "Tencent", zh: "腾讯" },
+      url: "https://techforgood.qq.com/"
+    },
+    cardSub: { en: "Brand Identity, Direction, Art Direction, Motion Graphics", zh: "品牌形象，导演，美术指导，MG动画" },
+    year: "2025",
+    ratioClass: "ratio-16-9",
+    thumb: `${ROOT}assets/tencentwlf01.gif`,
+    description: {
+      en: "Animated explainer video for Tencent Tech for Good's 'Wildlife Friends Program', uses accessible motion graphics to visualize complex field monitoring data, making the scientific methods behind wildlife conservation easier for the public to understand.",
+      zh: "为腾讯技术公益扶持项目‘野朋友计划’制作的宣传片，用简单易懂的图形运动可视化枯燥的数据检测，让公众更容易理解野生动物保护的科学方法。"
+    },
+    credits: [
+      {
+        name: { en: "Production: ZAN! | Direction: clumsy hands | Copywriter: Gou Ge(ZAN!) | Art Direction: Yujie Xu, Onon Li(clumsy hands) | Animation: Yujie Xu, Onon Li, TT Tang(clumsy hands) | Editing & SFX: Zicong(ZAN!)", zh: "制作：赞制作 | 导演：毳手 clumsy hands | 文案策划：狗哥(赞制作) | 美术指导：yujie、onon(毳手 clumsy hands) | 动画：yujie、onon、TT(毳手 clumsy hands) | 剪辑与音效：梓聪(赞制作)" },
+      }
+    ],
+    media: [
+      {
+        layout: "single",
+        kind: "video",
+        videoType: "vimeo",
+        videoId: "1238819313",
+        poster: `${ROOT}assets/tencentwlf02.jpg`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/tencentwlf03.gif`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/tencentwlf04.gif`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/tencentwlf05.jpg`
+      }
+    ]
+  },
+  {
+    id: "08",
     title: { en: "Tencent Tech for Good Pitch Plan", zh: "腾讯技术公益创投计划品牌视频" },
     client: {
       name: { en: "Tencent", zh: "腾讯" },
@@ -1110,7 +1154,7 @@ const PROJECTS = [
     ]
   },
   {
-    id: "shortsentence-ss25",
+    id: "09",
     title: { en: "Short Sentence SS25", zh: "短句 2025春夏系列" },
     client: {
       name: { en: "Short Sentence", zh: "短句" },
@@ -1170,57 +1214,7 @@ const PROJECTS = [
     ]
   },
   {
-    id: "shangxia",
-    title: { en: "SHANGXIA 2024 CNY", zh: "上下 2024 龙年动画" },
-    client: {
-      name: { en: "SHANGXIA", zh: "上下" },
-      url: "https://www.shangxia.com/"
-    },
-    cardSub: { en: "Campaign, 2D animation", zh: "企划，创意指导，二维动画" },
-    year: "2024",
-    ratioClass: "ratio-16-9",
-    thumb: `${ROOT}assets/shangxiathumb.gif`,
-    description: {
-      en: "Animation for SHANGXIA's 2024 CNY collection, following the Peach Blossom Dragon createdby artist Zinan Lam, traveling back and forth between the reality and dreamscape filled with the aroma of tea, receiving gifts from the New Year.",
-      zh: "为品牌上下创作的龙年新春动画，跟随艺术家林子楠笔下的桃花龙，一同在茶香四溢的现实与梦境中来回穿梭，收获来自新年的礼物。"
-    },
-    credits: [
-      {
-        name: { en: "Production: clumsy hands | Creative Direction: Onon Li, Yujie Xu | Illustration: Zinan Lam | Animation: clumsy hands | Music & SFX: maybebaileys", zh: "制作：毳手 clumsy hands | 创意指导：Onon, yujie | 插画：林子楠 | 动画：毳手 clumsy hands | 音乐与音效：maybebaileys" },
-      }
-    ],
-    media: [
-      {
-        layout: "single",
-        kind: "video",
-        videoType: "vimeo",
-        videoId: "1238803044",
-        poster: `${ROOT}assets/shangxia_01.jpg`
-      },
-      {
-        layout: "single",
-        kind: "image",
-        src: `${ROOT}assets/shangxia_00.jpg`
-      },
-      {
-        layout: "single",
-        kind: "image",
-        src: `${ROOT}assets/shangxia_03.jpg`
-      },
-      {
-        layout: "single",
-        kind: "image",
-        src: `${ROOT}assets/shangxia_02.jpg`
-      },
-      {
-        layout: "single",
-        kind: "image",
-        src: `${ROOT}assets/shangxia_04.png`
-      }
-    ]
-  },
-  {
-    id: "GIADA03",
+    id: "10",
     title: { en: "GIADA Christmas 2024", zh: "GIADA 2024 圣诞动态插画" },
     client: {
       name: { en: "GIADA", zh: "GIADA" },
@@ -1236,7 +1230,7 @@ const PROJECTS = [
     },
     credits: [
       {
-        name: { en: "Production: clumsy hands | Illustration: Yujie Xu, Onon Li | Animation: clumsy hands", zh: "制作：毳手 clumsy hands | 插画：yujie, Onon | 动画：毳手clumsy hands" },
+        name: { en: "Production: clumsy hands | Illustration: Yujie Xu, Onon Li | Animation: clumsy hands", zh: "制作：毳手 clumsy hands | 插画：yujie, Onon | 动画：毳手 clumsy hands" },
       }
     ],
     media: [
@@ -1315,7 +1309,7 @@ const PROJECTS = [
     ]
   },
   {
-    id: "GIADA04",
+    id: "11",
     title: { en: "GIADA Mother's Day 2025", zh: "GIADA 2025 母亲节动态插画" },
     client: {
       name: { en: "GIADA", zh: "GIADA" },
@@ -1331,7 +1325,7 @@ const PROJECTS = [
     },
     credits: [
       {
-        name: { en: "Production: clumsy hands | Illustration: Yujie Xu, Onon Li | Animation: clumsy hands", zh: "制作：毳手 clumsy hands | 插画：yujie, Onon | 动画：毳手clumsy hands" },
+        name: { en: "Production: clumsy hands | Illustration: Yujie Xu, Onon Li | Animation: clumsy hands", zh: "制作：毳手 clumsy hands | 插画：yujie, Onon | 动画：毳手 clumsy hands" },
       }
     ],
     media: [
@@ -1367,7 +1361,57 @@ const PROJECTS = [
     ]
   },
   {
-    id: "blackdogpub",
+    id: "12",
+    title: { en: "SHANGXIA 2024 CNY", zh: "上下 2024 龙年动画" },
+    client: {
+      name: { en: "SHANGXIA", zh: "上下" },
+      url: "https://www.shangxia.com/"
+    },
+    cardSub: { en: "Campaign, 2D animation", zh: "企划，创意指导，二维动画" },
+    year: "2024",
+    ratioClass: "ratio-16-9",
+    thumb: `${ROOT}assets/shangxiathumb.gif`,
+    description: {
+      en: "Animation for SHANGXIA's 2024 CNY collection, following the Peach Blossom Dragon createdby artist Zinan Lam, traveling back and forth between the reality and dreamscape filled with the aroma of tea, receiving gifts from the New Year.",
+      zh: "为品牌上下创作的龙年新春动画，跟随艺术家林子楠笔下的桃花龙，一同在茶香四溢的现实与梦境中来回穿梭，收获来自新年的礼物。"
+    },
+    credits: [
+      {
+        name: { en: "Production: clumsy hands | Creative Direction: Onon Li, Yujie Xu | Illustration: Zinan Lam | Animation: clumsy hands | Music & SFX: maybebaileys", zh: "制作：毳手 clumsy hands | 创意指导：Onon, yujie | 插画：林子楠 | 动画：毳手 clumsy hands | 音乐与音效：maybebaileys" },
+      }
+    ],
+    media: [
+      {
+        layout: "single",
+        kind: "video",
+        videoType: "vimeo",
+        videoId: "1238803044",
+        poster: `${ROOT}assets/shangxia_01.jpg`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/shangxia_00.jpg`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/shangxia_03.jpg`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/shangxia_02.jpg`
+      },
+      {
+        layout: "single",
+        kind: "image",
+        src: `${ROOT}assets/shangxia_04.png`
+      }
+    ]
+  },
+  {
+    id: "13",
     title: { en: "Black Dog Pub Identity", zh: "黑狗酒馆品牌视频" },
     client: {
       name: { en: "Black Dog Pub", zh: "黑狗酒馆" },
