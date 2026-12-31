@@ -492,23 +492,6 @@ body[data-page] {
   aspect-ratio: auto;
 }
 
-@media (max-width: 767px) {
-  .project-modal--reel {
-    width: min(calc(100vw - 20px), calc((100dvh - 24px) * 9 / 16));
-    aspect-ratio: 9 / 16;
-  }
-
-  .project-modal--reel .media-item.is-video iframe {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 316.05%;
-    max-width: none;
-    height: 100%;
-    transform: translate(-50%, -50%);
-  }
-}
-
 .project-modal::backdrop {
   background: rgba(0, 0, 0, 0.55);
   animation: backdrop-in 280ms ease-out;
@@ -704,6 +687,7 @@ body[data-page] {
   overscroll-behavior-x: contain;
   scrollbar-width: none;
   cursor: grab;
+  touch-action: pan-y;
 }
 
 .media-row.is-rolling.is-dragging {
