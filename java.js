@@ -21,8 +21,6 @@ const TRANSLATIONS = {
     meta_disc_val: "GIADA, Tencent, SHANGXIA, Short Sentence, OSUGA",
     meta_social_label: "connect",
     meta_inquiries_label: "say hello",
-    meta_location_label: "location",
-    meta_location_val: "China + worldwide remote production"
   },
   zh: {
     toggle_label: "EN",
@@ -39,8 +37,6 @@ const TRANSLATIONS = {
     meta_disc_val: "GIADA, 腾讯, 上下, 短句, 大人糖",
     meta_social_label: "关注我们",
     meta_inquiries_label: "打个招呼",
-    meta_location_label: "工作模式",
-    meta_location_val: "中国 + 全球远程制作"
   }
 };
 

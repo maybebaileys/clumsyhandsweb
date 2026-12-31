@@ -296,18 +296,6 @@ body[data-page] {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  body[data-page] {
-    animation: none;
-  }
-
-  .trailer-stage {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
-}
-
 /* Shared Page Container */
 .container {
   width: 100%;
@@ -989,26 +977,6 @@ body[data-page] {
   height: 1.2em;
   margin-left: 0.3em;
   vertical-align: middle;
-}
-
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .project-modal,
-  .project-modal::backdrop {
-    animation: none;
-  }
-
-  .project-card--reveal,
-  .project-card--reveal.is-visible {
-    opacity: 1;
-    transform: none;
-    transition: none;
-    will-change: auto;
-  }
 }
 
 .trailer-media--iframe {
