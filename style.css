@@ -443,6 +443,72 @@ body[data-page] {
   }
 }
 
+.project-modal--reel {
+  width: min(960px, calc(100vw - 20px), calc((100dvh - 24px) * 16 / 9));
+  height: auto;
+  max-height: none;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.project-modal--reel .project-sheet {
+  height: 100%;
+  min-height: 0;
+}
+
+.project-modal--reel .sheet-top {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  pointer-events: none;
+}
+
+.project-modal--reel .sheet-info {
+  display: none;
+}
+
+.project-modal--reel .sheet-close {
+  background: transparent;
+  pointer-events: auto;
+}
+
+.project-modal--reel .sheet-gallery {
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+}
+
+.project-modal--reel .media-row,
+.project-modal--reel .media-item.is-video {
+  height: 100%;
+}
+
+.project-modal--reel .media-item.is-video {
+  aspect-ratio: auto;
+}
+
+@media (max-width: 767px) {
+  .project-modal--reel {
+    width: min(calc(100vw - 20px), calc((100dvh - 24px) * 9 / 16));
+    aspect-ratio: 9 / 16;
+  }
+
+  .project-modal--reel .media-item.is-video iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 316.05%;
+    max-width: none;
+    height: 100%;
+    transform: translate(-50%, -50%);
+  }
+}
+
 .project-modal::backdrop {
   background: rgba(0, 0, 0, 0.55);
   animation: backdrop-in 280ms ease-out;
@@ -795,12 +861,6 @@ body[data-page] {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .about-marquee-group[aria-hidden="true"] {
-    display: none;
-  }
-}
-
 .about-right-stream {
   min-width: 0;
   display: flex;
@@ -939,6 +999,22 @@ body[data-page] {
   text-align: justify;
 }
 
+.watch-reel {
+  display: inline-block;
+  margin: -8px 0 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: color 180ms var(--ease);
+}
+
+.watch-reel:hover {
+  color: rgb(26, 168, 42);
+}
+
 .meta-list {
   margin: 0;
   display: grid;
@@ -972,7 +1048,8 @@ body[data-page] {
   text-decoration: none;
 }
 
-.meta-list a .email-arrow {
+.meta-list a .email-arrow,
+.watch-reel .email-arrow {
   width: 1.2em;
   height: 1.2em;
   margin-left: 0.3em;

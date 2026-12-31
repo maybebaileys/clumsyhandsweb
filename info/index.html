@@ -104,6 +104,11 @@
             <p>We create distinctive, illustration-led films and visual campaigns through tactile 2D animation, experimental techniques and handcrafted imagery.</p>
             <p>Working with brands, creative agencies and cultural organisations worldwide, we bring ideas to life through art direction, illustration and animation.</p>
           </div>
+          <button type="button" id="watch-reel" class="watch-reel">
+            <span data-i18n="watch_reel">watch our reel</span><svg class="email-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+              <path d="M2.5 8h10m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
           <dl class="meta-list">
             <div>
               <dt data-i18n="meta_disc_label">selected clients</dt>
@@ -130,6 +135,25 @@
 
     </div>
   </main>
+
+  <dialog id="project-modal" class="project-modal" aria-labelledby="modal-title">
+    <div class="project-sheet">
+      <div class="sheet-top">
+        <div class="sheet-info">
+          <div class="sheet-block sheet-block--title">
+            <h2 id="modal-title" class="sheet-title"></h2>
+          </div>
+          <div class="sheet-block sheet-block--desc">
+            <p id="modal-description" class="sheet-desc"></p>
+          </div>
+        </div>
+        <button type="button" id="close-modal" class="sheet-close" aria-label="Close reel window">
+          ✕
+        </button>
+      </div>
+      <div id="modal-gallery" class="sheet-gallery"></div>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <p class="copyright-text">© clumsy hands 2026</p>

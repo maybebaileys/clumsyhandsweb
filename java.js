@@ -10,6 +10,7 @@ const TRANSLATIONS = {
     toggle_label: "中",
     nav_work: "work",
     nav_about: "info",
+    watch_reel: "Showreel",
     modal_client_label: "client",
     modal_credits_label: "credits",
     clock_china: "SHANGHAI, SHENZHEN",
@@ -26,6 +27,7 @@ const TRANSLATIONS = {
     toggle_label: "EN",
     nav_work: "作品",
     nav_about: "关于",
+    watch_reel: "精选作品集",
     modal_client_label: "客户",
     modal_credits_label: "制作名单",
     clock_china: "上海，深圳",
@@ -356,10 +358,7 @@ function startRollingMedia(row, loop = false) {
   let animatedScrollLeft = row.scrollLeft;
   let dragStartX = 0;
   let dragStartScrollLeft = 0;
-  const reduceMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-  const loopGroup = loop && !reduceMotion
+  const loopGroup = loop
     ? row.querySelector(".about-marquee-group")
     : null;
   const cursorDot = document.querySelector(".cursor-dot");
@@ -424,8 +423,6 @@ function startRollingMedia(row, loop = false) {
   row.addEventListener("pointerup", finishDragging);
   row.addEventListener("pointercancel", finishDragging);
 
-  if (reduceMotion) return;
-
   function roll(timestamp) {
     if (!row.isConnected) return;
 
@@ -473,6 +470,7 @@ function fitRollingRowsToModal(rows) {
 function openProject(project) {
   if (!modal) return;
   activeProject = project;
+  modal.classList.toggle("project-modal--reel", project.isReel === true);
   const gallery = document.getElementById("modal-gallery");
   const title = getLocalizedText(project.title);
 
@@ -540,6 +538,7 @@ function openProject(project) {
 function closeProject() {
   if (!modal) return;
   activeProject = null;
+  modal.classList.remove("project-modal--reel");
   if (rollingResizeHandler) {
     window.removeEventListener("resize", rollingResizeHandler);
     rollingResizeHandler = null;
@@ -595,11 +594,7 @@ function renderProjects() {
 }
 
 function revealProjectCards(cards) {
-  const reduceMotion =
-    window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (reduceMotion || !("IntersectionObserver" in window)) {
+  if (!("IntersectionObserver" in window)) {
     cards.forEach((card) => card.classList.add("is-visible"));
     return;
   }
@@ -634,6 +629,27 @@ if (modal) {
   modal.addEventListener("cancel", (event) => {
     event.preventDefault();
     closeProject();
+  });
+}
+
+const watchReelButton = document.getElementById("watch-reel");
+if (watchReelButton && modal) {
+  watchReelButton.addEventListener("click", () => {
+    openProject({
+      isReel: true,
+      title: { en: "watch our reel", zh: "观看我们的作品集" },
+      description: "",
+      media: [
+        {
+          layout: "single",
+          kind: "video",
+          videoType: "vimeo",
+          videoUrl: "https://vimeo.com/1163651469?share=copy&fl=sv&fe=ci",
+          poster: "../assets/thumb.jpg",
+          autoplay: false
+        }
+      ]
+    });
   });
 }
 
